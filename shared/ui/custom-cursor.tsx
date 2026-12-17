@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useMediaQuery } from "usehooks-ts";
 import { useUiStore, type CursorVariant } from "@/shared/store/ui-store";
 
 const labels: Partial<Record<CursorVariant, string>> = {
@@ -12,7 +13,7 @@ const labels: Partial<Record<CursorVariant, string>> = {
 
 /** Custom blend-mode cursor (fine pointers only). Elements opt in with data-cursor="view|play|drag|hover". */
 export function CustomCursor() {
-  const [enabled, setEnabled] = useState(false);
+  const enabled = useMediaQuery("(pointer: fine)", { initializeWithValue: false });
   const cursor = useUiStore((s) => s.cursor);
   const setCursor = useUiStore((s) => s.setCursor);
   const x = useMotionValue(-100);
@@ -21,9 +22,7 @@ export function CustomCursor() {
   const sy = useSpring(y, { stiffness: 500, damping: 40, mass: 0.4 });
 
   useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    if (!fine) return;
-    setEnabled(true);
+    if (!enabled) return;
 
     const move = (e: PointerEvent) => {
       x.set(e.clientX);
@@ -42,7 +41,7 @@ export function CustomCursor() {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerover", over);
     };
-  }, [x, y, setCursor]);
+  }, [enabled, x, y, setCursor]);
 
   if (!enabled) return null;
 

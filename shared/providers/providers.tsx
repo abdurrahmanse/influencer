@@ -1,20 +1,18 @@
 "use client";
 
-import { ThemeProvider } from "next-themes";
-import { Toaster } from "sonner";
 import type { ReactNode } from "react";
+import { Toaster } from "@/shared/ui/sonner";
+import { TooltipProvider } from "@/shared/ui/tooltip";
+import { ThemeProvider } from "@/shared/theme/theme-provider";
 import { SmoothScrollProvider } from "./smooth-scroll-provider";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
-      <SmoothScrollProvider>{children}</SmoothScrollProvider>
-      <Toaster
-        position="bottom-right"
-        toastOptions={{
-          className: "!glass-strong !rounded-2xl !text-foreground !font-sans",
-        }}
-      />
+    <ThemeProvider>
+      <TooltipProvider>
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <Toaster />
+      </TooltipProvider>
     </ThemeProvider>
   );
 }

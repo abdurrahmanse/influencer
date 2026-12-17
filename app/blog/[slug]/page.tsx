@@ -1,0 +1,99 @@
+import { ArrowLeft, Clock } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { PostBody } from "@/modules/blog/components/post-body";
+import { PostCard } from "@/modules/blog/components/post-card";
+import { getPost, posts } from "@/modules/blog/data";
+import { NewsletterForm } from "@/modules/newsletter/components/newsletter-form";
+import { site } from "@/shared/config/site";
+import { formatDate, minutesToRead } from "@/shared/lib/format";
+import { ArtImage } from "@/shared/ui/art-image";
+import { Badge } from "@/shared/ui/badge";
+import { Button } from "@/shared/ui/button";
+import { Card } from "@/shared/ui/card";
+import { Container, Section } from "@/shared/ui/container";
+import { Separator } from "@/shared/ui/separator";
+import { SplitHeading } from "@/shared/ui/split-heading";
+
+export function generateStaticParams() {
+  return posts.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) return {};
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: { type: "article", title: post.title, description: post.excerpt, publishedTime: post.date },
+  };
+}
+
+export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) notFound();
+
+  const more = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+
+  return (
+    <article>
+      <header className="relative overflow-hidden pt-40 pb-12 sm:pt-48">
+        <div className="bg-aurora pointer-events-none absolute inset-0 opacity-40" />
+        <Container className="relative max-w-4xl">
+          <Button asChild variant="glass" size="sm" className="mb-8">
+            <Link href="/blog">
+              <ArrowLeft /> Journal
+            </Link>
+          </Button>
+          <div className="mb-5 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+            <Badge>{post.category}</Badge>
+            <time dateTime={post.date}>{formatDate(post.date, "MMMM d, yyyy")}</time>
+            <span className="flex items-center gap-1.5">
+              <Clock className="size-4" /> {minutesToRead(post.body)} min read
+            </span>
+          </div>
+          <SplitHeading
+            as="h1"
+            trigger="mount"
+            text={post.title}
+            className="font-display text-[clamp(2.6rem,6vw,5rem)] leading-[1.02] font-medium tracking-tighter text-balance"
+          />
+          <p className="mt-6 text-xl leading-relaxed text-muted-foreground">{post.excerpt}</p>
+          <p className="mt-6 text-sm text-muted-foreground">
+            By <span className="font-semibold text-foreground">{site.name}</span>
+          </p>
+        </Container>
+      </header>
+
+      <Container className="max-w-5xl">
+        <div className="glass relative aspect-[21/9] overflow-hidden rounded-[2rem]">
+          <ArtImage seed={post.art.seed} variant={post.art.variant} alt={post.title} width={1400} height={600} priority />
+        </div>
+      </Container>
+
+      <Container className="max-w-3xl py-16">
+        <PostBody markdown={post.body} />
+        <Separator className="my-14" />
+        <Card variant="strong" className="gap-4 p-8">
+          <h2 className="font-display text-3xl font-medium">Enjoyed this story?</h2>
+          <p className="text-muted-foreground">Get the next one in your inbox, plus a few places nobody told you about.</p>
+          <NewsletterForm />
+        </Card>
+      </Container>
+
+      <Section className="pt-0">
+        <Container>
+          <h2 className="mb-10 font-display text-4xl font-medium tracking-tight">Keep reading</h2>
+          <div className="grid gap-10 md:grid-cols-2">
+            {more.map((p) => (
+              <PostCard key={p.slug} post={p} />
+            ))}
+          </div>
+        </Container>
+      </Section>
+    </article>
+  );
+}

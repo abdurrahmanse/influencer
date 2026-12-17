@@ -9,7 +9,7 @@ import { navLinks, site } from "@/shared/config/site";
 import { cn } from "@/shared/lib/cn";
 import { useUiStore } from "@/shared/store/ui-store";
 import { Button } from "@/shared/ui/button";
-import { ThemeToggle } from "./theme-toggle";
+import { ThemeSwitcher } from "./theme-switcher";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -89,9 +89,9 @@ export function Navbar() {
               Search
               <kbd className="rounded-md bg-border px-1.5 py-0.5 text-[10px] font-bold tracking-wider">⌘K</kbd>
             </button>
-            <ThemeToggle />
-            <Button href="/contact" size="md" className="hidden sm:inline-flex">
-              Let&apos;s work together
+            <ThemeSwitcher />
+            <Button asChild className="hidden sm:inline-flex">
+              <Link href="/contact">Let&apos;s work together</Link>
             </Button>
             <button
               type="button"

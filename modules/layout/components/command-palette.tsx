@@ -1,6 +1,5 @@
 "use client";
 
-import { Command } from "cmdk";
 import {
   BookOpen,
   Camera,
@@ -10,19 +9,29 @@ import {
   Image as ImageIcon,
   Map,
   Moon,
+  Palette,
   Play,
-  Search,
   Send,
   User,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEventListener } from "usehooks-ts";
+import { posts } from "@/modules/blog/data";
+import { destinations } from "@/modules/travel/data";
 import { navLinks, socials } from "@/shared/config/site";
 import { useUiStore } from "@/shared/store/ui-store";
+import { useColorTheme } from "@/shared/theme/color-theme-store";
+import { colorThemes } from "@/shared/theme/themes";
+import {
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/shared/ui/command";
 import { socialIcons } from "@/shared/ui/social-icons";
-import { destinations } from "@/modules/travel/data";
-import { posts } from "@/modules/blog/data";
 
 const navIcons = {
   "/": Home,
@@ -35,15 +44,11 @@ const navIcons = {
   "/contact": Send,
 } as const;
 
-const itemClass =
-  "flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground aria-selected:bg-primary/15 aria-selected:text-foreground";
-const headingClass =
-  "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.2em] [&_[cmdk-group-heading]]:text-subtle";
-
-/** ⌘K command palette for instant navigation. */
+/** ⌘K command palette for instant navigation and theming. */
 export function CommandPalette() {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
+  const setColorTheme = useColorTheme((s) => s.setColorTheme);
   const { commandOpen, setCommandOpen, toggleCommand } = useUiStore();
 
   useEventListener("keydown", (e) => {
@@ -59,88 +64,92 @@ export function CommandPalette() {
   };
 
   return (
-    <Command.Dialog
-      open={commandOpen}
-      onOpenChange={setCommandOpen}
-      label="Command menu"
-      overlayClassName="fixed inset-0 z-[150] bg-black/50 backdrop-blur-sm"
-      contentClassName="glass-strong fixed top-[16vh] left-1/2 z-[160] w-[min(92vw,40rem)] -translate-x-1/2 overflow-hidden rounded-3xl"
-    >
-      <div className="flex items-center gap-3 border-b px-5">
-        <Search className="size-5 text-subtle" />
-        <Command.Input
-          placeholder="Search pages, journeys, stories…"
-          className="h-16 w-full bg-transparent text-lg outline-none placeholder:text-subtle"
-        />
-      </div>
-      <Command.List className="no-scrollbar max-h-[50vh] overflow-y-auto p-2">
-        <Command.Empty className="py-10 text-center text-sm text-muted-foreground">No results found.</Command.Empty>
+    <CommandDialog open={commandOpen} onOpenChange={setCommandOpen}>
+      <CommandInput placeholder="Search pages, journeys, stories…" />
+      <CommandList>
+        <CommandEmpty>No results found.</CommandEmpty>
 
-        <Command.Group heading="Pages" className={headingClass}>
+        <CommandGroup heading="Pages">
           {navLinks.map((link) => {
             const Icon = navIcons[link.href];
             return (
-              <Command.Item key={link.href} value={`page ${link.label}`} onSelect={() => go(link.href)} className={itemClass}>
-                <Icon className="size-4" />
+              <CommandItem key={link.href} value={`page ${link.label}`} onSelect={() => go(link.href)}>
+                <Icon />
                 {link.label}
-                <CornerDownLeft className="ml-auto size-3.5 opacity-40" />
-              </Command.Item>
+                <CornerDownLeft className="ml-auto opacity-40" />
+              </CommandItem>
             );
           })}
-        </Command.Group>
+        </CommandGroup>
 
-        <Command.Group heading="Journeys" className={headingClass}>
+        <CommandGroup heading="Journeys">
           {destinations.map((d) => (
-            <Command.Item key={d.slug} value={`journey ${d.name} ${d.country}`} onSelect={() => go(`/travel/${d.slug}`)} className={itemClass}>
-              <Camera className="size-4" />
+            <CommandItem key={d.slug} value={`journey ${d.name} ${d.country}`} onSelect={() => go(`/travel/${d.slug}`)}>
+              <Camera />
               {d.name}, {d.country}
-            </Command.Item>
+            </CommandItem>
           ))}
-        </Command.Group>
+        </CommandGroup>
 
-        <Command.Group heading="Journal" className={headingClass}>
+        <CommandGroup heading="Journal">
           {posts.map((p) => (
-            <Command.Item key={p.slug} value={`post ${p.title}`} onSelect={() => go(`/blog/${p.slug}`)} className={itemClass}>
-              <BookOpen className="size-4" />
+            <CommandItem key={p.slug} value={`post ${p.title}`} onSelect={() => go(`/blog/${p.slug}`)}>
+              <BookOpen />
               {p.title}
-            </Command.Item>
+            </CommandItem>
           ))}
-        </Command.Group>
+        </CommandGroup>
 
-        <Command.Group heading="Follow" className={headingClass}>
+        <CommandGroup heading="Follow">
           {socials.map((s) => {
             const Icon = socialIcons[s.id];
             return (
-              <Command.Item
+              <CommandItem
                 key={s.id}
                 value={`social ${s.label}`}
                 onSelect={() => {
                   setCommandOpen(false);
                   window.open(s.href, "_blank", "noopener,noreferrer");
                 }}
-                className={itemClass}
               >
-                <Icon className="size-4" />
+                <Icon />
                 {s.label}
-              </Command.Item>
+              </CommandItem>
             );
           })}
-        </Command.Group>
+        </CommandGroup>
 
-        <Command.Group heading="Preferences" className={headingClass}>
-          <Command.Item
-            value="toggle theme dark light"
+        <CommandGroup heading="Theme">
+          <CommandItem
+            value="toggle light dark mode"
             onSelect={() => {
               setTheme(resolvedTheme === "dark" ? "light" : "dark");
               setCommandOpen(false);
             }}
-            className={itemClass}
           >
-            <Moon className="size-4" />
-            Toggle theme
-          </Command.Item>
-        </Command.Group>
-      </Command.List>
-    </Command.Dialog>
+            <Moon />
+            Toggle light / dark
+          </CommandItem>
+          {colorThemes.map((t) => (
+            <CommandItem
+              key={t.id}
+              value={`color theme ${t.label}`}
+              onSelect={() => {
+                setColorTheme(t.id);
+                setCommandOpen(false);
+              }}
+            >
+              <Palette />
+              {t.label} theme
+              <span className="ml-auto flex -space-x-1.5">
+                {t.swatch.map((c) => (
+                  <span key={c} className="size-3.5 rounded-full ring-2 ring-popover" style={{ background: c }} />
+                ))}
+              </span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+      </CommandList>
+    </CommandDialog>
   );
 }

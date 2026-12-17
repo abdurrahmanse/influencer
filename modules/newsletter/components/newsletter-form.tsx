@@ -5,59 +5,61 @@ import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { cn } from "@/shared/lib/cn";
+import { Button } from "@/shared/ui/button";
+import { Form, FormControl, FormField, FormItem, FormMessage } from "@/shared/ui/form";
+import { Input } from "@/shared/ui/input";
 import { newsletterSchema, type NewsletterValues } from "../schema";
 
 export function NewsletterForm({ className }: { className?: string }) {
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting, isSubmitSuccessful },
-  } = useForm<NewsletterValues>({ resolver: zodResolver(newsletterSchema) });
+  const form = useForm<NewsletterValues>({
+    resolver: zodResolver(newsletterSchema),
+    defaultValues: { email: "" },
+  });
+  const { isSubmitting, isSubmitSuccessful } = form.formState;
 
   const onSubmit = async (values: NewsletterValues) => {
     // Frontend-only: simulate the network round-trip.
     await new Promise((r) => setTimeout(r, 900));
     toast.success("You're on the list!", { description: `Postcards will land at ${values.email}` });
-    reset();
+    form.reset();
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className={cn("w-full", className)}>
-      <div className="glass-strong flex items-center gap-2 rounded-full p-1.5 pl-6 focus-within:border-primary">
-        <label htmlFor="newsletter-email" className="sr-only">
-          Email address
-        </label>
-        <input
-          id="newsletter-email"
-          type="email"
-          autoComplete="email"
-          placeholder="you@email.com"
-          aria-invalid={!!errors.email}
-          className="h-11 min-w-0 flex-1 bg-transparent outline-none placeholder:text-subtle"
-          {...register("email")}
-        />
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="grid h-11 shrink-0 place-items-center rounded-full bg-gradient-to-r from-primary to-brand-2 px-5 text-sm font-bold text-primary-foreground transition-transform hover:scale-105 disabled:opacity-70"
-        >
-          {isSubmitting ? (
-            <Loader2 className="size-4 animate-spin" />
-          ) : isSubmitSuccessful ? (
-            <Check className="size-4" />
-          ) : (
-            <span className="flex items-center gap-2">
-              Join <ArrowRight className="size-4" />
-            </span>
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} noValidate className={cn("w-full", className)}>
+        <FormField
+          control={form.control}
+          name="email"
+          render={({ field }) => (
+            <FormItem>
+              <div className="glass-strong flex items-center gap-2 rounded-full p-1.5 pl-2 focus-within:border-primary">
+                <FormControl>
+                  <Input
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@email.com"
+                    aria-label="Email address"
+                    className="h-11 flex-1 border-0 bg-transparent shadow-none backdrop-blur-none focus-visible:ring-0"
+                    {...field}
+                  />
+                </FormControl>
+                <Button type="submit" disabled={isSubmitting} className="h-11 shrink-0 px-5">
+                  {isSubmitting ? (
+                    <Loader2 className="animate-spin" />
+                  ) : isSubmitSuccessful ? (
+                    <Check />
+                  ) : (
+                    <>
+                      Join <ArrowRight />
+                    </>
+                  )}
+                </Button>
+              </div>
+              <FormMessage className="pl-6" />
+            </FormItem>
           )}
-        </button>
-      </div>
-      {errors.email && (
-        <p role="alert" className="mt-2 pl-6 text-sm text-primary">
-          {errors.email.message}
-        </p>
-      )}
-    </form>
+        />
+      </form>
+    </Form>
   );
 }

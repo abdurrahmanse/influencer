@@ -3,7 +3,7 @@ export const site = {
   handle: "@arianoor",
   tagline: "Storyteller. Wanderer. Creator.",
   description:
-    "Aria Noor is a travel storyteller and creator with 4M+ followers. Cinematic films, field journals and collaborations from 60+ countries.",
+    "Aria Noor is a travel storyteller, editorial model and creator with 5M+ followers. Cinematic films, lookbooks, field journals and collaborations from 63 countries.",
   url: "https://arianoor.example",
   email: "hello@arianoor.example",
   location: "Dhaka · Everywhere",
@@ -14,11 +14,24 @@ export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/videos", label: "Films" },
+  { href: "/lookbook", label: "Lookbook" },
+  { href: "/travel", label: "Journeys" },
+  { href: "/blog", label: "Journal" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/gear", label: "Gear" },
+  { href: "/collab", label: "Collab" },
+  { href: "/links", label: "Links" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+export const topNavLinks = [
+  { href: "/about", label: "About" },
+  { href: "/videos", label: "Films" },
+  { href: "/lookbook", label: "Lookbook" },
   { href: "/travel", label: "Journeys" },
   { href: "/blog", label: "Journal" },
   { href: "/gallery", label: "Gallery" },
   { href: "/collab", label: "Collab" },
-  { href: "/contact", label: "Contact" },
 ] as const;
 
 export const socials = [

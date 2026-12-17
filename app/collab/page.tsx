@@ -1,12 +1,12 @@
-import { Download } from "lucide-react";
 import type { Metadata } from "next";
 import { AudienceCharts } from "@/modules/collab/components/audience-charts";
+import { CampaignMetrics } from "@/modules/collab/components/campaign-metrics";
+import { MediaKitDialog } from "@/modules/collab/components/media-kit-dialog";
 import { Packages } from "@/modules/collab/components/packages";
 import { collabFaqs, process } from "@/modules/collab/data";
 import { ContactForm } from "@/modules/contact/components/contact-form";
 import { BrandsMarquee } from "@/modules/home/components/brands-marquee";
 import { headlineStats } from "@/shared/config/site";
-import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { Container, Section } from "@/shared/ui/container";
 import { Counter } from "@/shared/ui/counter";
@@ -28,9 +28,7 @@ export default function CollabPage() {
         title="Reach people who actually watch to the end."
         description="Five million followers, an average 62% watch-through rate and an audience that books the trip."
       >
-        <Button size="lg" variant="glass">
-          <Download /> Download media kit (PDF)
-        </Button>
+        <MediaKitDialog />
       </PageHero>
 
       <Section className="pt-8">
@@ -48,6 +46,7 @@ export default function CollabPage() {
             ))}
           </div>
           <AudienceCharts />
+          <CampaignMetrics />
         </Container>
       </Section>
 

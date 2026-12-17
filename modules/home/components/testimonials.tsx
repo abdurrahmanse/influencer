@@ -5,6 +5,7 @@ import { Autoplay, Keyboard, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
+import { Avatar, AvatarFallback } from "@/shared/ui/avatar";
 import { Card } from "@/shared/ui/card";
 import { Container, Section } from "@/shared/ui/container";
 import { SectionHeading } from "@/shared/ui/section-heading";
@@ -37,9 +38,9 @@ export function Testimonials() {
                   <Quote className="size-10 text-primary" />
                   <p className="font-display text-xl leading-relaxed text-balance">{t.quote}</p>
                   <div className="flex items-center gap-4">
-                    <span className="grid size-12 place-items-center rounded-full bg-gradient-to-br from-primary to-brand-3 font-display text-lg text-primary-foreground">
-                      {t.name.charAt(0)}
-                    </span>
+                    <Avatar className="size-12">
+                      <AvatarFallback>{t.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
                     <div>
                       <p className="font-semibold">{t.name}</p>
                       <p className="text-sm text-muted-foreground">{t.role}</p>

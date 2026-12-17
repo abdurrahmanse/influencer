@@ -1,28 +1,34 @@
 "use client";
 
 import {
+  Backpack,
   BookOpen,
   Camera,
   CornerDownLeft,
   Handshake,
   Home,
   Image as ImageIcon,
+  Layers,
+  Link2,
   Map,
   Moon,
   Palette,
   Play,
   Send,
+  Sparkles,
+  Type,
   User,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEventListener } from "usehooks-ts";
 import { posts } from "@/modules/blog/data";
+import { looks } from "@/modules/lookbook/data";
 import { destinations } from "@/modules/travel/data";
 import { navLinks, socials } from "@/shared/config/site";
 import { useUiStore } from "@/shared/store/ui-store";
 import { useColorTheme } from "@/shared/theme/color-theme-store";
-import { colorThemes } from "@/shared/theme/themes";
+import { colorThemes, fontPairings, surfaceStyles } from "@/shared/theme/themes";
 import {
   CommandDialog,
   CommandEmpty,
@@ -37,18 +43,21 @@ const navIcons = {
   "/": Home,
   "/about": User,
   "/videos": Play,
+  "/lookbook": Sparkles,
   "/travel": Map,
   "/blog": BookOpen,
   "/gallery": ImageIcon,
+  "/gear": Backpack,
   "/collab": Handshake,
+  "/links": Link2,
   "/contact": Send,
 } as const;
 
-/** ⌘K command palette for instant navigation and theming. */
+/** ⌘K command palette for instant navigation and live theme studio controls. */
 export function CommandPalette() {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
-  const setColorTheme = useColorTheme((s) => s.setColorTheme);
+  const { setColorTheme, setFontPairing, setSurfaceStyle } = useColorTheme();
   const { commandOpen, setCommandOpen, toggleCommand } = useUiStore();
 
   useEventListener("keydown", (e) => {
@@ -65,7 +74,7 @@ export function CommandPalette() {
 
   return (
     <CommandDialog open={commandOpen} onOpenChange={setCommandOpen}>
-      <CommandInput placeholder="Search pages, journeys, stories…" />
+      <CommandInput placeholder="Search pages, looks, journeys, themes…" />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
 
@@ -80,6 +89,15 @@ export function CommandPalette() {
               </CommandItem>
             );
           })}
+        </CommandGroup>
+
+        <CommandGroup heading="Lookbook">
+          {looks.map((l) => (
+            <CommandItem key={l.id} value={`look ${l.title} ${l.location}`} onSelect={() => go("/lookbook")}>
+              <Sparkles />
+              {l.title} · {l.location}
+            </CommandItem>
+          ))}
         </CommandGroup>
 
         <CommandGroup heading="Journeys">
@@ -119,7 +137,7 @@ export function CommandPalette() {
           })}
         </CommandGroup>
 
-        <CommandGroup heading="Theme">
+        <CommandGroup heading="Theme Studio">
           <CommandItem
             value="toggle light dark mode"
             onSelect={() => {
@@ -140,12 +158,38 @@ export function CommandPalette() {
               }}
             >
               <Palette />
-              {t.label} theme
+              {t.label} palette
               <span className="ml-auto flex -space-x-1.5">
                 {t.swatch.map((c) => (
                   <span key={c} className="size-3.5 rounded-full ring-2 ring-popover" style={{ background: c }} />
                 ))}
               </span>
+            </CommandItem>
+          ))}
+          {fontPairings.map((f) => (
+            <CommandItem
+              key={f.id}
+              value={`font typography ${f.label} ${f.description}`}
+              onSelect={() => {
+                setFontPairing(f.id);
+                setCommandOpen(false);
+              }}
+            >
+              <Type />
+              {f.label} typography ({f.description})
+            </CommandItem>
+          ))}
+          {surfaceStyles.map((s) => (
+            <CommandItem
+              key={s.id}
+              value={`surface style ${s.label}`}
+              onSelect={() => {
+                setSurfaceStyle(s.id);
+                setCommandOpen(false);
+              }}
+            >
+              <Layers />
+              {s.label} surface
             </CommandItem>
           ))}
         </CommandGroup>

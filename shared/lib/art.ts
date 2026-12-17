@@ -5,7 +5,7 @@
  * self-contained, instant to load and trivially swappable for real photos.
  */
 
-export type ArtVariant = "landscape" | "abstract" | "portrait" | "orbit";
+export type ArtVariant = "landscape" | "abstract" | "portrait" | "orbit" | "fashion";
 
 export type ArtOptions = {
   seed: string;
@@ -104,6 +104,13 @@ export function artSvg({
     shapes += `<circle cx="${cx}" cy="${height * 0.4}" r="${width * 0.21}" fill="${c2}" fill-opacity=".9"/>`;
     shapes += `<circle cx="${cx}" cy="${height * 0.38}" r="${width * 0.6}" fill="none" stroke="${c3}" stroke-opacity=".35" stroke-width="2"/>`;
     shapes += `<circle cx="${cx}" cy="${height * 0.38}" r="${width * 0.42}" fill="none" stroke="${c2}" stroke-opacity=".3" stroke-width="1.5"/>`;
+  } else if (variant === "fashion") {
+    const cx = width * (0.4 + rng() * 0.2);
+    shapes += `<polygon points="${cx},0 ${width * 0.95},${height} ${width * 0.05},${height}" fill="${c2}" fill-opacity=".22" filter="url(#${id}b)"/>`;
+    shapes += `<path d="M0 ${height * 0.72} Q${width * 0.45} ${height * 0.45} ${width} ${height * 0.68} L${width} ${height} L0 ${height} Z" fill="${c1}" fill-opacity=".75"/>`;
+    shapes += `<path d="M0 ${height * 0.85} Q${width * 0.55} ${height * 0.58} ${width} ${height * 0.82} L${width} ${height} L0 ${height} Z" fill="${bg}" fill-opacity=".88"/>`;
+    shapes += `<circle cx="${cx}" cy="${height * 0.34}" r="${Math.min(width, height) * 0.19}" fill="url(#${id}s)" opacity=".92"/>`;
+    shapes += `<ellipse cx="${cx}" cy="${height * 0.36}" rx="${width * 0.38}" ry="${height * 0.24}" fill="none" stroke="${c3}" stroke-opacity=".45" stroke-width="2" transform="rotate(-14 ${cx} ${height * 0.36})"/>`;
   } else {
     for (let i = 0; i < 5; i++) {
       const x = rng() * width;

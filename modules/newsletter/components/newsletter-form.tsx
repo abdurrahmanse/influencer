@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import confetti from "canvas-confetti";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -19,7 +20,10 @@ export function NewsletterForm({ className }: { className?: string }) {
 
   const onSubmit = async (values: NewsletterValues) => {
     // Frontend-only: simulate the network round-trip.
-    await new Promise((r) => setTimeout(r, 900));
+    await new Promise((r) => setTimeout(r, 850));
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      confetti({ particleCount: 36, spread: 55, origin: { y: 0.8 } });
+    }
     toast.success("You're on the list!", { description: `Postcards will land at ${values.email}` });
     form.reset();
   };

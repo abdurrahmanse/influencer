@@ -2,6 +2,7 @@ import { ArrowLeft, Clock } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArticleTools } from "@/modules/blog/components/article-tools";
 import { PostBody } from "@/modules/blog/components/post-body";
 import { PostCard } from "@/modules/blog/components/post-card";
 import { getPost, posts } from "@/modules/blog/data";
@@ -75,6 +76,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
       </Container>
 
       <Container className="max-w-3xl py-16">
+        <ArticleTools slug={post.slug} title={post.title} body={post.body} />
         <PostBody markdown={post.body} />
         <Separator className="my-14" />
         <Card variant="strong" className="gap-4 p-8">

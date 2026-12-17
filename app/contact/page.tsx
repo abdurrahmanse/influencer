@@ -1,5 +1,6 @@
 import { Mail, MapPin } from "lucide-react";
 import type { Metadata } from "next";
+import { AvailabilityCard } from "@/modules/contact/components/availability-card";
 import { ContactForm } from "@/modules/contact/components/contact-form";
 import { contactFaqs } from "@/modules/contact/data";
 import { site, socials } from "@/shared/config/site";
@@ -52,6 +53,7 @@ export default function ContactPage() {
                 </span>
               </div>
             </Card>
+            <AvailabilityCard />
             <Card className="gap-3 p-6">
               <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Find me on</p>
               <ul className="grid grid-cols-2 gap-3">

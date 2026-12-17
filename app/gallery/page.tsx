@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
+import { galleryPage } from "@/data/gallery";
 import { MasonryGallery } from "@/modules/gallery/components/masonry-gallery";
 import { Container, Section } from "@/shared/ui/container";
 import { PageHero } from "@/shared/ui/page-hero";
 
-export const metadata: Metadata = {
-  title: "Gallery",
-  description: "A curated wall of frames from sixty-three countries.",
-};
+export const metadata: Metadata = galleryPage.metadata;
 
 export default function GalleryPage() {
   return (
     <>
       <PageHero
-        eyebrow="Gallery"
-        title="Frames I couldn't leave behind."
-        description="A curated wall from the road. Tap any frame to open it full-screen."
+        variant="magazine"
+        eyebrow={galleryPage.hero.eyebrow}
+        title={galleryPage.hero.title}
+        description={galleryPage.hero.description}
+        image={galleryPage.hero.image}
+        metaTag={galleryPage.hero.metaTag}
       />
       <Section className="pt-8">
         <Container>

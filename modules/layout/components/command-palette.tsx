@@ -22,10 +22,10 @@ import {
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEventListener } from "usehooks-ts";
-import { posts } from "@/modules/blog/data";
-import { looks } from "@/modules/lookbook/data";
-import { destinations } from "@/modules/travel/data";
-import { navLinks, socials } from "@/shared/config/site";
+import { posts } from "@/data/blog";
+import { looks } from "@/data/lookbook";
+import { navLinks, socials } from "@/data/site";
+import { destinations } from "@/data/travel";
 import { useUiStore } from "@/shared/store/ui-store";
 import { useColorTheme } from "@/shared/theme/color-theme-store";
 import { colorThemes, fontPairings, surfaceStyles } from "@/shared/theme/themes";

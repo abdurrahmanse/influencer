@@ -5,11 +5,12 @@ import { Autoplay, Keyboard, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
+import { homeSections, testimonials } from "@/data/home";
 import { Avatar, AvatarFallback } from "@/shared/ui/avatar";
-import { Card } from "@/shared/ui/card";
+import { Badge } from "@/shared/ui/badge";
 import { Container, Section } from "@/shared/ui/container";
 import { SectionHeading } from "@/shared/ui/section-heading";
-import { testimonials } from "../data";
+import { SpotlightCard } from "@/shared/ui/spotlight-card";
 
 export function Testimonials() {
   return (
@@ -17,8 +18,8 @@ export function Testimonials() {
       <Container>
         <SectionHeading
           align="center"
-          eyebrow="Kind words"
-          title="Trusted by brands that care about craft"
+          eyebrow={homeSections.testimonials.eyebrow}
+          title={homeSections.testimonials.title}
         />
         <div data-cursor="drag">
           <Swiper
@@ -34,10 +35,13 @@ export function Testimonials() {
           >
             {testimonials.map((t) => (
               <SwiperSlide key={t.id} className="!h-auto">
-                <Card className="h-full justify-between gap-8 p-8">
-                  <Quote className="size-10 text-primary" />
+                <SpotlightCard className="flex h-full flex-col justify-between gap-8 p-8">
+                  <div className="flex items-center justify-between gap-3">
+                    <Quote className="size-9 text-primary" />
+                    <Badge variant="teal">{t.result}</Badge>
+                  </div>
                   <p className="font-display text-xl leading-relaxed text-balance">{t.quote}</p>
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-4 border-t pt-5">
                     <Avatar className="size-12">
                       <AvatarFallback>{t.name.charAt(0)}</AvatarFallback>
                     </Avatar>
@@ -46,7 +50,7 @@ export function Testimonials() {
                       <p className="text-sm text-muted-foreground">{t.role}</p>
                     </div>
                   </div>
-                </Card>
+                </SpotlightCard>
               </SwiperSlide>
             ))}
           </Swiper>

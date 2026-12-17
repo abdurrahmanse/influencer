@@ -1,14 +1,16 @@
 "use client";
 
-import { Menu, Search, Sparkles, X } from "lucide-react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { Menu, Search, X } from "lucide-react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { navLinks, site, topNavLinks } from "@/shared/config/site";
+import { BrandLogo } from "@/shared/components/brand-logo";
+import { navbarContent, topNavLinks } from "@/data/site";
 import { cn } from "@/shared/lib/cn";
 import { useUiStore } from "@/shared/store/ui-store";
 import { Button } from "@/shared/ui/button";
+import { MobileMenu } from "./mobile-menu";
 import { SavedDrawer } from "./saved-drawer";
 import { ThemeSwitcher } from "./theme-switcher";
 
@@ -49,12 +51,7 @@ export function Navbar() {
             scrolled ? "glass-strong" : "border border-transparent",
           )}
         >
-          <Link href="/" className="group flex shrink-0 items-center gap-2 font-display text-xl font-semibold tracking-tight">
-            <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-primary via-brand-2 to-brand-3 text-primary-foreground transition-transform duration-500 group-hover:rotate-180">
-              <Sparkles className="size-4" />
-            </span>
-            {site.name}
-          </Link>
+          <BrandLogo />
 
           <ul className="hidden items-center gap-0.5 lg:flex">
             {topNavLinks.map((link) => (
@@ -87,13 +84,15 @@ export function Navbar() {
               className="glass hidden h-11 items-center gap-2.5 rounded-full px-3.5 text-sm text-muted-foreground transition-colors hover:text-foreground xl:flex"
             >
               <Search className="size-4" />
-              Search
-              <kbd className="rounded-md bg-border px-1.5 py-0.5 text-[10px] font-bold tracking-wider">⌘K</kbd>
+              {navbarContent.searchLabel}
+              <kbd className="rounded-md bg-border px-1.5 py-0.5 text-[10px] font-bold tracking-wider">
+                {navbarContent.shortcut}
+              </kbd>
             </button>
             <SavedDrawer />
             <ThemeSwitcher />
             <Button asChild className="hidden sm:inline-flex">
-              <Link href="/contact">Let&apos;s talk</Link>
+              <Link href={navbarContent.ctaHref}>{navbarContent.ctaLabel}</Link>
             </Button>
             <button
               type="button"
@@ -108,39 +107,7 @@ export function Navbar() {
         </nav>
       </motion.header>
 
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            key="mobile-menu"
-            initial={{ clipPath: "circle(0% at calc(100% - 44px) 44px)" }}
-            animate={{ clipPath: "circle(150% at calc(100% - 44px) 44px)" }}
-            exit={{ clipPath: "circle(0% at calc(100% - 44px) 44px)" }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-center overflow-y-auto bg-background/95 px-8 py-24 backdrop-blur-2xl lg:hidden"
-          >
-            <div className="bg-aurora pointer-events-none absolute inset-0 opacity-60" />
-            <ul className="relative space-y-1">
-              {navLinks.map((link, i) => (
-                <motion.li
-                  key={link.href}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0, transition: { delay: 0.15 + i * 0.04 } }}
-                >
-                  <Link
-                    href={link.href}
-                    className={cn(
-                      "block font-display text-4xl tracking-tight sm:text-5xl",
-                      isActive(link.href) ? "text-gradient" : "text-foreground",
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                </motion.li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <MobileMenu open={menuOpen} isActive={isActive} />
     </>
   );
 }

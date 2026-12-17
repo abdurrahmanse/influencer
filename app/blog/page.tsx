@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
+import { blogPage } from "@/data/blog";
 import { BlogList } from "@/modules/blog/components/blog-list";
 import { Container, Section } from "@/shared/ui/container";
 import { PageHero } from "@/shared/ui/page-hero";
 
-export const metadata: Metadata = {
-  title: "Journal",
-  description: "Field notes, gear, guides and honest creator life.",
-};
+export const metadata: Metadata = blogPage.metadata;
 
 export default function BlogPage() {
   return (
     <>
       <PageHero
-        eyebrow="The journal"
-        title="Slow stories for fast-moving lives."
-        description="Field notes from the road, the gear that survives it, and the honest side of creating for a living."
+        variant="magazine"
+        eyebrow={blogPage.hero.eyebrow}
+        title={blogPage.hero.title}
+        description={blogPage.hero.description}
+        image={blogPage.hero.image}
+        metaTag={blogPage.hero.metaTag}
       />
       <Section className="pt-8">
         <Container>

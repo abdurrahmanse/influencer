@@ -2,8 +2,10 @@
 
 import { Download, FileText, Printer } from "lucide-react";
 import { toast } from "sonner";
-import { packages } from "@/modules/collab/data";
-import { headlineStats, site, socials } from "@/shared/config/site";
+import { mediaKitContent, packages } from "@/data/collab";
+import { headlineStats, site, socials } from "@/data/site";
+import { SocialLinks } from "@/shared/components/social-links";
+import { StatCard } from "@/shared/components/stat-card";
 import { formatCompact } from "@/shared/lib/format";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
@@ -37,7 +39,7 @@ export function MediaKitDialog() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "aria-noor-media-kit-2026.txt";
+    a.download = mediaKitContent.downloadFilename;
     a.click();
     URL.revokeObjectURL(url);
     toast.success("Media kit summary downloaded!");
@@ -47,14 +49,16 @@ export function MediaKitDialog() {
     <Dialog>
       <DialogTrigger asChild>
         <Button size="lg" variant="glass">
-          <Download /> Preview &amp; Download Media Kit
+          <Download /> {mediaKitContent.triggerLabel}
         </Button>
       </DialogTrigger>
 
       <DialogContent className="w-[min(94vw,46rem)] p-6 sm:p-8">
         <div className="space-y-6">
           <div>
-            <Badge className="mb-3">Official Press &amp; Media Kit · {site.year}</Badge>
+            <Badge className="mb-3">
+              {mediaKitContent.badgePrefix} · {site.year}
+            </Badge>
             <DialogTitle className="text-3xl">{site.name}</DialogTitle>
             <DialogDescription className="mt-1 text-base">
               {site.handle} · {site.tagline}
@@ -63,13 +67,14 @@ export function MediaKitDialog() {
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {headlineStats.map((s) => (
-              <div key={s.label} className="glass rounded-2xl p-4">
-                <p className="text-gradient font-display text-3xl font-medium">
-                  {s.value}
-                  {s.suffix}
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">{s.label}</p>
-              </div>
+              <StatCard
+                key={s.label}
+                label={s.label}
+                value={s.value}
+                suffix={s.suffix}
+                decimals={"decimals" in s ? s.decimals : 0}
+                size="sm"
+              />
             ))}
           </div>
 
@@ -78,29 +83,21 @@ export function MediaKitDialog() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <p className="mb-2 text-xs font-bold tracking-[0.2em] text-subtle uppercase">
-                Audience Channels
+                {mediaKitContent.channelsHeading}
               </p>
-              <ul className="space-y-2 text-sm">
-                {socials.map((s) => (
-                  <li key={s.id} className="flex items-center justify-between rounded-xl border px-3 py-2">
-                    <span className="font-medium">{s.label}</span>
-                    <span className="font-bold text-primary">{formatCompact(s.followers)}</span>
-                  </li>
-                ))}
-              </ul>
+              <SocialLinks variant="rows" />
             </div>
 
             <div>
               <p className="mb-2 text-xs font-bold tracking-[0.2em] text-subtle uppercase">
-                Core Demographics
+                {mediaKitContent.demographicsHeading}
               </p>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="rounded-xl border px-3 py-2">
-                  Primary age: <strong className="text-foreground">18–34 (73%)</strong>
-                </li>
-                <li className="rounded-xl border px-3 py-2">
-                  Avg. watch-through: <strong className="text-foreground">62%</strong>
-                </li>
+                {mediaKitContent.demographics.map((item) => (
+                  <li key={item.label} className="rounded-xl border px-3 py-2">
+                    {item.label}: <strong className="text-foreground">{item.value}</strong>
+                  </li>
+                ))}
                 <li className="rounded-xl border px-3 py-2">
                   Direct booking email: <strong className="text-foreground">{site.email}</strong>
                 </li>

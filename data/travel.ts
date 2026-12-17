@@ -5,6 +5,7 @@ export type Destination = {
   name: string;
   country: string;
   region: string;
+  coordinates: string;
   /** Position on the stylised world map, in percent (x: west→east, y: north→south). */
   map: { x: number; y: number };
   bestSeason: string;
@@ -15,7 +16,34 @@ export type Destination = {
   highlights: readonly string[];
   itinerary: readonly { day: string; title: string; text: string }[];
   art: { seed: string; variant: ArtVariant };
+  image?: string;
 };
+
+export const travelPage = {
+  metadata: {
+    title: "Journeys",
+    description: "An atlas of every expedition: itineraries, highlights and the stories behind them.",
+  },
+  hero: {
+    eyebrow: "Journeys",
+    title: "An atlas of places worth the long way round.",
+    description: "Every expedition, mapped. Pick a pin, read the story, steal the itinerary.",
+    image: "/images/patagonia-peaks.png",
+    metaTag: "63 COUNTRIES · 142K KM",
+    stats: [
+      { label: "Countries", value: "63" },
+      { label: "Continents", value: "6" },
+      { label: "Chapters", value: "06" },
+    ],
+  },
+  detail: {
+    backLabel: "All journeys",
+    storyHeading: "The story",
+    highlightsHeading: "Highlights",
+    itineraryHeading: "Itinerary",
+    relatedHeading: "Keep exploring",
+  },
+} as const;
 
 export const destinations: readonly Destination[] = [
   {
@@ -23,6 +51,7 @@ export const destinations: readonly Destination[] = [
     name: "The Sahara",
     country: "Morocco",
     region: "Africa",
+    coordinates: "31.1°N · 4.0°W",
     map: { x: 48, y: 46 },
     bestSeason: "Oct – Apr",
     days: 6,
@@ -37,12 +66,14 @@ export const destinations: readonly Destination[] = [
       { day: "Day 5–6", title: "Into the Erg", text: "Camel trek at dusk, drum circle, and a full night of astrophotography." },
     ],
     art: { seed: "sahara", variant: "landscape" },
+    image: "/images/sahara-dunes.png",
   },
   {
     slug: "kyoto-japan",
     name: "Kyoto",
     country: "Japan",
     region: "Asia",
+    coordinates: "35.0°N · 135.7°E",
     map: { x: 83, y: 38 },
     bestSeason: "Mar – May",
     days: 9,
@@ -57,12 +88,14 @@ export const destinations: readonly Destination[] = [
       { day: "Day 7–9", title: "Night Kyoto", text: "Lantern-lit Pontocho, hidden jazz bars and the film that started it all." },
     ],
     art: { seed: "kyoto", variant: "orbit" },
+    image: "/images/kyoto-night.png",
   },
   {
     slug: "ring-road-iceland",
     name: "The Ring Road",
     country: "Iceland",
     region: "Europe",
+    coordinates: "64.1°N · 21.9°W",
     map: { x: 42, y: 20 },
     bestSeason: "Jun – Sep",
     days: 7,
@@ -77,12 +110,14 @@ export const destinations: readonly Destination[] = [
       { day: "Day 6–7", title: "Snæfellsnes", text: "Lava fields, Kirkjufell and a final soak at dawn." },
     ],
     art: { seed: "iceland", variant: "landscape" },
+    image: "/images/iceland-road.png",
   },
   {
     slug: "santorini-greece",
     name: "Santorini",
     country: "Greece",
     region: "Europe",
+    coordinates: "36.4°N · 25.4°E",
     map: { x: 54, y: 33 },
     bestSeason: "May – Jun",
     days: 5,
@@ -96,12 +131,14 @@ export const destinations: readonly Destination[] = [
       { day: "Day 3–5", title: "South & Vineyards", text: "Red Beach, Akrotiri and sunset wine on volcanic soil." },
     ],
     art: { seed: "santorini", variant: "landscape" },
+    image: "/images/santorini-dawn.png",
   },
   {
     slug: "sylhet-bangladesh",
     name: "Sylhet",
     country: "Bangladesh",
     region: "Asia",
+    coordinates: "24.9°N · 91.9°E",
     map: { x: 74, y: 44 },
     bestSeason: "Jun – Sep",
     days: 4,
@@ -115,12 +152,14 @@ export const destinations: readonly Destination[] = [
       { day: "Day 3–4", title: "Ratargul & Jaflong", text: "Paddling through flooded forest, then crystal rivers at the border." },
     ],
     art: { seed: "sylhet", variant: "abstract" },
+    image: "/images/dhaka-food.png",
   },
   {
     slug: "patagonia-chile",
     name: "Patagonia",
     country: "Chile",
     region: "South America",
+    coordinates: "50.9°S · 73.4°W",
     map: { x: 26, y: 82 },
     bestSeason: "Nov – Mar",
     days: 10,
@@ -135,6 +174,7 @@ export const destinations: readonly Destination[] = [
       { day: "Day 8–10", title: "The Towers", text: "A 4 a.m. climb for the sunrise everyone dreams about." },
     ],
     art: { seed: "patagonia", variant: "landscape" },
+    image: "/images/patagonia-peaks.png",
   },
 ];
 

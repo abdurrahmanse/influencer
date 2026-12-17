@@ -1,9 +1,9 @@
 import { ArrowUpRight, Clock } from "lucide-react";
 import Link from "next/link";
+import type { Post } from "@/data/blog";
 import { formatDate, minutesToRead } from "@/shared/lib/format";
 import { ArtImage } from "@/shared/ui/art-image";
 import { Badge } from "@/shared/ui/badge";
-import type { Post } from "../data";
 
 export function PostCard({ post, featured }: { post: Post; featured?: boolean }) {
   return (
@@ -11,6 +11,7 @@ export function PostCard({ post, featured }: { post: Post; featured?: boolean })
       <article className={featured ? "grid gap-8 md:grid-cols-2 md:items-center" : ""}>
         <div className={`glass relative overflow-hidden rounded-3xl ${featured ? "aspect-[4/3]" : "aspect-[16/11]"}`}>
           <ArtImage
+            src={post.image}
             seed={post.art.seed}
             variant={post.art.variant}
             alt={post.title}

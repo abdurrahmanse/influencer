@@ -1,11 +1,11 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
+import { packages } from "@/data/collab";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/shared/ui/card";
 import { Reveal } from "@/shared/ui/reveal";
 import { TiltCard } from "@/shared/ui/tilt-card";
-import { packages } from "../data";
 
 export function Packages() {
   return (

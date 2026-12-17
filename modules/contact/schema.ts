@@ -1,7 +1,5 @@
 import { z } from "zod";
-
-export const topics = ["Brand partnership", "Speaking", "Production", "Press", "Just saying hi"] as const;
-export const budgets = ["Under $5k", "$5k–$15k", "$15k–$30k", "$30k+"] as const;
+import { budgets, topics } from "@/data/contact";
 
 export const contactSchema = z.object({
   name: z.string().min(2, "Please tell me your name."),

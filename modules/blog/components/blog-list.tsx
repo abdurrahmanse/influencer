@@ -1,12 +1,11 @@
 "use client";
 
-import { Search } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
+import { blogPage, postCategories, posts } from "@/data/blog";
+import { SearchInput } from "@/shared/components/search-input";
 import { EmptyState } from "@/shared/ui/empty-state";
 import { FilterTabs } from "@/shared/ui/filter-tabs";
-import { Input } from "@/shared/ui/input";
-import { postCategories, posts } from "../data";
 import { PostCard } from "./post-card";
 
 export function BlogList() {
@@ -26,23 +25,20 @@ export function BlogList() {
           value={category}
           onValueChange={setCategory}
         />
-        <div className="relative min-w-60">
-          <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-subtle" />
-          <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search journal…"
-            aria-label="Search journal"
-            className="h-11 rounded-full pl-10"
-          />
-        </div>
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          placeholder={blogPage.searchPlaceholder}
+          ariaLabel={blogPage.searchPlaceholder}
+          className="min-w-60"
+        />
       </div>
 
       {filtered.length === 0 ? (
         <EmptyState
-          title="No stories match that search"
-          description="Try a different keyword or browse all journal categories."
-          actionLabel="Clear filters"
+          title={blogPage.emptyState.title}
+          description={blogPage.emptyState.description}
+          actionLabel={blogPage.emptyState.actionLabel}
           onAction={() => {
             setCategory("All");
             setQuery("");

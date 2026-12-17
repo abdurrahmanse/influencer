@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
+import { gearPage } from "@/data/gear";
 import { GearShowcase } from "@/modules/gear/components/gear-showcase";
 import { Container, Section } from "@/shared/ui/container";
 import { PageHero } from "@/shared/ui/page-hero";
 
-export const metadata: Metadata = {
-  title: "Gear & Travel Kit",
-  description: "Every camera, lens, microphone and travel essential inside Aria Noor's 35L backpack.",
-};
+export const metadata: Metadata = gearPage.metadata;
 
 export default function GearPage() {
   return (
     <>
       <PageHero
-        eyebrow="In the 35L Pack"
-        title="Everything I carry across 63 countries."
-        description="No sponsored fluff—just the cameras, audio tools and travel workhorses that survived deserts, monsoons and 14-hour flights."
+        variant="atlas"
+        eyebrow={gearPage.hero.eyebrow}
+        title={gearPage.hero.title}
+        description={gearPage.hero.description}
+        image={gearPage.hero.image}
+        metaTag={gearPage.hero.metaTag}
+        stats={gearPage.hero.stats}
       />
       <Section className="pt-8">
         <Container>

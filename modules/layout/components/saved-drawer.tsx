@@ -1,12 +1,11 @@
 "use client";
 
 import { Bookmark, BookOpen, Film, Sparkles, Trash2 } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { useIsClient } from "usehooks-ts";
-import { posts } from "@/modules/blog/data";
-import { looks } from "@/modules/lookbook/data";
-import { videos } from "@/modules/videos/data";
+import { posts } from "@/data/blog";
+import { looks } from "@/data/lookbook";
+import { videos } from "@/data/videos";
 import { useBookmarksStore } from "@/shared/store/bookmarks-store";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
@@ -22,6 +21,7 @@ import {
   SheetTrigger,
 } from "@/shared/ui/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/tooltip";
+import { SavedItemRow } from "./saved-item-row";
 
 export function SavedDrawer() {
   const isClient = useIsClient();
@@ -59,9 +59,7 @@ export function SavedDrawer() {
             <Bookmark /> Saved
           </Badge>
           <SheetTitle>Your Curated Board</SheetTitle>
-          <SheetDescription>
-            Films, field notes and editorial looks you bookmarked for later.
-          </SheetDescription>
+          <SheetDescription>Films, field notes and editorial looks you bookmarked for later.</SheetDescription>
         </SheetHeader>
 
         <div className="px-6 pt-4">
@@ -85,22 +83,14 @@ export function SavedDrawer() {
                 </p>
               ) : (
                 savedVideos.map((v) => (
-                  <div key={v.slug} className="glass flex items-center justify-between gap-3 rounded-2xl p-3.5">
-                    <Link href="/videos" className="min-w-0 flex-1 hover:text-primary">
-                      <p className="flex items-center gap-1.5 text-[11px] font-bold text-primary uppercase">
-                        <Film className="size-3" /> {v.category}
-                      </p>
-                      <p className="truncate font-semibold">{v.title}</p>
-                    </Link>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => toggleVideo(v.slug)}
-                      aria-label={`Remove ${v.title}`}
-                    >
-                      <Trash2 className="size-4" />
-                    </Button>
-                  </div>
+                  <SavedItemRow
+                    key={v.slug}
+                    href="/videos"
+                    eyebrow={v.category}
+                    title={v.title}
+                    icon={Film}
+                    onRemove={() => toggleVideo(v.slug)}
+                  />
                 ))
               )}
             </div>
@@ -109,27 +99,17 @@ export function SavedDrawer() {
           {tab === "stories" && (
             <div className="space-y-3">
               {savedPosts.length === 0 ? (
-                <p className="py-12 text-center text-sm text-muted-foreground">
-                  No journal stories saved yet.
-                </p>
+                <p className="py-12 text-center text-sm text-muted-foreground">No journal stories saved yet.</p>
               ) : (
                 savedPosts.map((p) => (
-                  <div key={p.slug} className="glass flex items-center justify-between gap-3 rounded-2xl p-3.5">
-                    <Link href={`/blog/${p.slug}`} className="min-w-0 flex-1 hover:text-primary">
-                      <p className="flex items-center gap-1.5 text-[11px] font-bold text-primary uppercase">
-                        <BookOpen className="size-3" /> {p.category}
-                      </p>
-                      <p className="truncate font-semibold">{p.title}</p>
-                    </Link>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => togglePost(p.slug)}
-                      aria-label={`Remove ${p.title}`}
-                    >
-                      <Trash2 className="size-4" />
-                    </Button>
-                  </div>
+                  <SavedItemRow
+                    key={p.slug}
+                    href={`/blog/${p.slug}`}
+                    eyebrow={p.category}
+                    title={p.title}
+                    icon={BookOpen}
+                    onRemove={() => togglePost(p.slug)}
+                  />
                 ))
               )}
             </div>
@@ -143,22 +123,14 @@ export function SavedDrawer() {
                 </p>
               ) : (
                 savedLooks.map((l) => (
-                  <div key={l.id} className="glass flex items-center justify-between gap-3 rounded-2xl p-3.5">
-                    <Link href="/lookbook" className="min-w-0 flex-1 hover:text-primary">
-                      <p className="flex items-center gap-1.5 text-[11px] font-bold text-primary uppercase">
-                        <Sparkles className="size-3" /> {l.season}
-                      </p>
-                      <p className="truncate font-semibold">{l.title}</p>
-                    </Link>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => toggleLook(l.id)}
-                      aria-label={`Remove ${l.title}`}
-                    >
-                      <Trash2 className="size-4" />
-                    </Button>
-                  </div>
+                  <SavedItemRow
+                    key={l.id}
+                    href="/lookbook"
+                    eyebrow={l.season}
+                    title={l.title}
+                    icon={Sparkles}
+                    onRemove={() => toggleLook(l.id)}
+                  />
                 ))
               )}
             </div>

@@ -1,3 +1,34 @@
+export const collabPage = {
+  metadata: {
+    title: "Collab & Media Kit",
+    description: "Audience insights, partnership packages and how we can work together.",
+  },
+  hero: {
+    eyebrow: "Collaborate",
+    title: "Reach people who actually watch to the end.",
+    description: "Five million followers, an average 62% watch-through rate and an audience that books the trip.",
+    image: "/images/hero-editorial.png",
+    metaTag: "MEDIA KIT · 2026 / 2027",
+    stats: [
+      { label: "Watch-through", value: "62%" },
+      { label: "Engagement", value: "8.4%" },
+      { label: "Recall lift", value: "+41%" },
+    ],
+  },
+  packagesSection: {
+    eyebrow: "Packages",
+    title: "Pick a format, make it yours",
+    description: "Every collaboration is custom. These are starting points.",
+  },
+  processSection: {
+    eyebrow: "How it works",
+    title: "From first hello to launch day",
+  },
+  faqHeading: "Good to know",
+  pitchHeading: "Pitch me your idea",
+  pitchDescription: "Tell me about your brand and what you have in mind.",
+} as const;
+
 export const growth = [
   { month: "Jan", youtube: 1.7, facebook: 1.0, instagram: 0.55 },
   { month: "Mar", youtube: 1.85, facebook: 1.05, instagram: 0.62 },
@@ -21,6 +52,25 @@ export const topCountries = [
   { country: "United Kingdom", share: 9 },
   { country: "UAE", share: 7 },
 ] as const;
+
+export const campaignKpis = [
+  { label: "Average Watch-Through Rate", value: 62, display: "62%", note: "Long-form 15–25 min YouTube episodes" },
+  { label: "Returning Viewers", value: 74, display: "74%", note: "Repeat monthly community watch ratio" },
+  { label: "Sponsored Brand Recall Lift", value: 41, display: "+41%", note: "Measured across 2025–2026 travel campaigns" },
+  { label: "Average Engagement Rate", value: 84, display: "8.4%", note: "Likes, saves & comments per 100 views" },
+] as const;
+
+export const mediaKitContent = {
+  triggerLabel: "Preview & Download Media Kit",
+  badgePrefix: "Official Press & Media Kit",
+  channelsHeading: "Audience Channels",
+  demographicsHeading: "Core Demographics",
+  demographics: [
+    { label: "Primary age", value: "18–34 (73%)" },
+    { label: "Avg. watch-through", value: "62%" },
+  ],
+  downloadFilename: "aria-noor-media-kit-2026.txt",
+} as const;
 
 export const packages = [
   {

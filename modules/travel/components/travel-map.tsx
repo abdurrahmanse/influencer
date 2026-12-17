@@ -3,8 +3,8 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
+import type { Destination } from "@/data/travel";
 import { cn } from "@/shared/lib/cn";
-import type { Destination } from "../data";
 
 /** Stylised world map: dotted continents are suggested by a point grid, destinations are animated pins. */
 export function TravelMap({ destinations }: { destinations: readonly Destination[] }) {

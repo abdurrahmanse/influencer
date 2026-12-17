@@ -3,18 +3,19 @@ import { artDataUri, type ArtVariant } from "@/shared/lib/art";
 import { cn } from "@/shared/lib/cn";
 
 type ArtImageProps = {
+  src?: string;
   seed: string;
   variant?: ArtVariant;
   alt: string;
-  /** Tailwind aspect utility, e.g. "aspect-[4/5]". Ignored when `fill` parent sizes it. */
   className?: string;
   width?: number;
   height?: number;
   priority?: boolean;
 };
 
-/** Generative cover art rendered as a real <img> (works with lightboxes, OG, etc.). */
+/** Renders real editorial photography when `src` is provided, falling back to deterministic SVG art. */
 export function ArtImage({
+  src,
   seed,
   variant = "abstract",
   alt,
@@ -25,12 +26,12 @@ export function ArtImage({
 }: ArtImageProps) {
   return (
     <Image
-      src={artDataUri({ seed, variant, width, height })}
+      src={src ?? artDataUri({ seed, variant, width, height })}
       alt={alt}
       fill
       unoptimized
       priority={priority}
-      sizes="(min-width: 1024px) 33vw, 100vw"
+      sizes="(min-width: 1024px) 40vw, 100vw"
       className={cn("object-cover", className)}
     />
   );

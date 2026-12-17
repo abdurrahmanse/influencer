@@ -10,6 +10,33 @@ export type GearItem = {
   essential?: boolean;
 };
 
+export const gearPage = {
+  metadata: {
+    title: "Gear & Travel Kit",
+    description: "Every camera, lens, microphone and travel essential inside Aria Noor's 35L backpack.",
+  },
+  hero: {
+    eyebrow: "In the 35L Pack",
+    title: "Everything I carry across 63 countries.",
+    description:
+      "No sponsored fluff—just the cameras, audio tools and travel workhorses that survived deserts, monsoons and 14-hour flights.",
+    image: "/images/creator-kit.png",
+    metaTag: "7.0 KG · ONE-BAG RULE",
+    stats: [
+      { label: "Total pieces", value: "12" },
+      { label: "Core essentials", value: "5.2kg" },
+      { label: "Pack volume", value: "35L" },
+    ],
+  },
+  bannerEyebrow: "Carry-on Discipline",
+  searchPlaceholder: "Search gear…",
+  emptyState: {
+    title: "No gear matches that search",
+    description: "Try resetting your category or search query.",
+    actionLabel: "Reset filters",
+  },
+} as const;
+
 export const gearCategories = [
   "All",
   "Camera",

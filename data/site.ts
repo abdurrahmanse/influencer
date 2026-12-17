@@ -1,13 +1,26 @@
 export const site = {
   name: "Aria Noor",
   handle: "@arianoor",
+  initials: "AN",
   tagline: "Storyteller. Wanderer. Creator.",
   description:
     "Aria Noor is a travel storyteller, editorial model and creator with 5M+ followers. Cinematic films, lookbooks, field journals and collaborations from 63 countries.",
+  keywords: ["travel creator", "influencer", "vlogger", "travel films", "brand collaborations"],
   url: "https://arianoor.example",
   email: "hello@arianoor.example",
   location: "Dhaka · Everywhere",
   year: 2026,
+  portraitSeed: "aria-portrait",
+  portraitImage: "/images/portrait-studio.png",
+  heroImage: "/images/hero-editorial.png",
+  themeColors: {
+    light: "#fbf6f1",
+    dark: "#0b0710",
+  },
+  manifestColors: {
+    background: "#0b0710",
+    theme: "#ff5a3c",
+  },
 } as const;
 
 export const navLinks = [
@@ -47,3 +60,43 @@ export const headlineStats = [
   { label: "Films published", value: 412, suffix: "+" },
   { label: "Monthly views", value: 18, suffix: "M" },
 ] as const;
+
+export const navbarContent = {
+  searchLabel: "Search",
+  shortcut: "⌘K",
+  ctaLabel: "Let's talk",
+  ctaHref: "/contact",
+} as const;
+
+export const footerContent = {
+  heading: "Get postcards from",
+  highlight: "the road.",
+  description: "One monthly letter: new films, field notes and a few places nobody told you about.",
+  exploreHeading: "Explore",
+  followHeading: "Follow",
+  copyrightSuffix: "All journeys reserved.",
+  backToTopLabel: "Back to top",
+} as const;
+
+export const newsletterContent = {
+  placeholder: "you@email.com",
+  ariaLabel: "Email address",
+  ctaLabel: "Join",
+  successTitle: "You're on the list!",
+  successPrefix: "Postcards will land at",
+} as const;
+
+export const systemPagesContent = {
+  notFound: {
+    code: "404",
+    title: "You've wandered off the map.",
+    description: "That page doesn't exist, but plenty of other places do.",
+    primaryCta: { label: "Back home", href: "/" },
+    secondaryCta: { label: "Explore journeys", href: "/travel" },
+  },
+  error: {
+    title: "Turbulence ahead.",
+    description: "Something went wrong. Let's try that again.",
+    retryLabel: "Try again",
+  },
+} as const;

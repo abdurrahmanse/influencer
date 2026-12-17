@@ -1,11 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import confetti from "canvas-confetti";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { newsletterContent } from "@/data/site";
 import { cn } from "@/shared/lib/cn";
+import { fireConfetti } from "@/shared/lib/confetti";
 import { Button } from "@/shared/ui/button";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/shared/ui/form";
 import { Input } from "@/shared/ui/input";
@@ -21,10 +22,10 @@ export function NewsletterForm({ className }: { className?: string }) {
   const onSubmit = async (values: NewsletterValues) => {
     // Frontend-only: simulate the network round-trip.
     await new Promise((r) => setTimeout(r, 850));
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      confetti({ particleCount: 36, spread: 55, origin: { y: 0.8 } });
-    }
-    toast.success("You're on the list!", { description: `Postcards will land at ${values.email}` });
+    fireConfetti("subtle");
+    toast.success(newsletterContent.successTitle, {
+      description: `${newsletterContent.successPrefix} ${values.email}`,
+    });
     form.reset();
   };
 
@@ -41,8 +42,8 @@ export function NewsletterForm({ className }: { className?: string }) {
                   <Input
                     type="email"
                     autoComplete="email"
-                    placeholder="you@email.com"
-                    aria-label="Email address"
+                    placeholder={newsletterContent.placeholder}
+                    aria-label={newsletterContent.ariaLabel}
                     className="h-11 flex-1 border-0 bg-transparent shadow-none backdrop-blur-none focus-visible:ring-0"
                     {...field}
                   />
@@ -54,7 +55,7 @@ export function NewsletterForm({ className }: { className?: string }) {
                     <Check />
                   ) : (
                     <>
-                      Join <ArrowRight />
+                      {newsletterContent.ctaLabel} <ArrowRight />
                     </>
                   )}
                 </Button>

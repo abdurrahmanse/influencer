@@ -11,7 +11,7 @@ import "./globals.css";
 import { CommandPalette } from "@/modules/layout/components/command-palette";
 import { Footer } from "@/modules/layout/components/footer";
 import { Navbar } from "@/modules/layout/components/navbar";
-import { site } from "@/shared/config/site";
+import { site } from "@/data/site";
 import { Providers } from "@/shared/providers/providers";
 import { ColorThemeScript } from "@/shared/theme/color-theme-script";
 import { CustomCursor } from "@/shared/ui/custom-cursor";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: { default: `${site.name} — ${site.tagline}`, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
-  keywords: ["travel creator", "influencer", "vlogger", "travel films", "brand collaborations"],
+  keywords: [...site.keywords],
   openGraph: {
     type: "website",
     title: `${site.name} — ${site.tagline}`,
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf6f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0710" },
+    { media: "(prefers-color-scheme: light)", color: site.themeColors.light },
+    { media: "(prefers-color-scheme: dark)", color: site.themeColors.dark },
   ],
 };
 

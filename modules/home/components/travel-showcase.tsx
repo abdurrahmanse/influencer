@@ -4,12 +4,15 @@ import { useGSAP } from "@gsap/react";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
+import { homeSections } from "@/data/home";
+import { destinations } from "@/data/travel";
 import { DestinationCard } from "@/modules/travel/components/destination-card";
-import { destinations } from "@/modules/travel/data";
+import { AuroraBackdrop } from "@/shared/components/aurora-backdrop";
+import { Eyebrow } from "@/shared/components/eyebrow";
 import { registerGsap } from "@/shared/lib/gsap";
 import { Button } from "@/shared/ui/button";
 
-/** Pinned horizontal scroll-jacking gallery of destinations (desktop); native swipe on mobile. */
+/** Pinned horizontal expedition gallery (desktop); native swipe on mobile. */
 export function TravelShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -56,22 +59,25 @@ export function TravelShowcase() {
     { scope: sectionRef },
   );
 
+  const section = homeSections.travelShowcase;
+
   return (
-    <section ref={sectionRef} className="relative overflow-hidden py-24 lg:flex lg:h-dvh lg:flex-col lg:justify-center lg:py-0">
-      <div className="bg-aurora pointer-events-none absolute inset-0 opacity-30" />
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden py-24 lg:flex lg:h-dvh lg:flex-col lg:justify-center lg:py-0"
+    >
+      <AuroraBackdrop opacity="subtle" />
 
       <div className="relative mx-auto mb-10 flex w-full max-w-7xl flex-col gap-6 px-5 sm:px-8 lg:mb-12 lg:flex-row lg:items-end lg:justify-between lg:px-12">
         <div>
-          <p className="mb-4 flex items-center gap-3 text-xs font-bold tracking-[0.28em] text-primary uppercase">
-            <span className="h-px w-10 bg-primary" /> Journeys
-          </p>
+          <Eyebrow className="mb-4">{section.eyebrow}</Eyebrow>
           <h2 className="max-w-2xl font-display text-4xl leading-[1.05] font-medium tracking-tight text-balance sm:text-6xl">
-            Six chapters. One restless <span className="text-gradient-animated italic">compass.</span>
+            {section.titlePrefix} <span className="text-gradient-animated italic">{section.titleHighlight}</span>
           </h2>
         </div>
         <Button asChild variant="outline" className="self-start lg:self-auto">
-          <Link href="/travel">
-            Open the atlas <ArrowRight />
+          <Link href={section.ctaHref}>
+            {section.ctaLabel} <ArrowRight />
           </Link>
         </Button>
       </div>
@@ -80,9 +86,9 @@ export function TravelShowcase() {
         ref={trackRef}
         className="no-scrollbar relative flex snap-x gap-6 overflow-x-auto px-5 pb-4 sm:px-8 lg:w-max lg:snap-none lg:overflow-visible lg:px-[max(3rem,calc((100vw-80rem)/2+3rem))]"
       >
-        {destinations.map((d) => (
+        {destinations.map((d, i) => (
           <div key={d.slug} className="w-[78vw] shrink-0 snap-center sm:w-[44vw] lg:w-[26rem]">
-            <DestinationCard destination={d} />
+            <DestinationCard destination={d} index={i} total={destinations.length} />
           </div>
         ))}
       </div>

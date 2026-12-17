@@ -2,12 +2,12 @@ import { ArrowLeft, Clock } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { blogPage, getPost, posts } from "@/data/blog";
+import { site } from "@/data/site";
 import { ArticleTools } from "@/modules/blog/components/article-tools";
 import { PostBody } from "@/modules/blog/components/post-body";
 import { PostCard } from "@/modules/blog/components/post-card";
-import { getPost, posts } from "@/modules/blog/data";
 import { NewsletterForm } from "@/modules/newsletter/components/newsletter-form";
-import { site } from "@/shared/config/site";
 import { formatDate, minutesToRead } from "@/shared/lib/format";
 import { ArtImage } from "@/shared/ui/art-image";
 import { Badge } from "@/shared/ui/badge";
@@ -46,7 +46,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         <Container className="relative max-w-4xl">
           <Button asChild variant="glass" size="sm" className="mb-8">
             <Link href="/blog">
-              <ArrowLeft /> Journal
+              <ArrowLeft /> {blogPage.article.backLabel}
             </Link>
           </Button>
           <div className="mb-5 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
@@ -71,7 +71,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
       <Container className="max-w-5xl">
         <div className="glass relative aspect-[21/9] overflow-hidden rounded-[2rem]">
-          <ArtImage seed={post.art.seed} variant={post.art.variant} alt={post.title} width={1400} height={600} priority />
+          <ArtImage src={post.image} seed={post.art.seed} variant={post.art.variant} alt={post.title} width={1400} height={600} priority />
         </div>
       </Container>
 
@@ -80,15 +80,17 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         <PostBody markdown={post.body} />
         <Separator className="my-14" />
         <Card variant="strong" className="gap-4 p-8">
-          <h2 className="font-display text-3xl font-medium">Enjoyed this story?</h2>
-          <p className="text-muted-foreground">Get the next one in your inbox, plus a few places nobody told you about.</p>
+          <h2 className="font-display text-3xl font-medium">{blogPage.article.newsletterHeading}</h2>
+          <p className="text-muted-foreground">{blogPage.article.newsletterDescription}</p>
           <NewsletterForm />
         </Card>
       </Container>
 
       <Section className="pt-0">
         <Container>
-          <h2 className="mb-10 font-display text-4xl font-medium tracking-tight">Keep reading</h2>
+          <h2 className="mb-10 font-display text-4xl font-medium tracking-tight">
+            {blogPage.article.relatedHeading}
+          </h2>
           <div className="grid gap-10 md:grid-cols-2">
             {more.map((p) => (
               <PostCard key={p.slug} post={p} />

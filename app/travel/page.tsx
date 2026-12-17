@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
+import { destinations, travelPage } from "@/data/travel";
 import { DestinationCard } from "@/modules/travel/components/destination-card";
 import { TravelMap } from "@/modules/travel/components/travel-map";
-import { destinations } from "@/modules/travel/data";
 import { Container, Section } from "@/shared/ui/container";
 import { PageHero } from "@/shared/ui/page-hero";
 import { Reveal } from "@/shared/ui/reveal";
 
-export const metadata: Metadata = {
-  title: "Journeys",
-  description: "An atlas of every expedition: itineraries, highlights and the stories behind them.",
-};
+export const metadata: Metadata = travelPage.metadata;
 
 export default function TravelPage() {
   return (
     <>
       <PageHero
-        eyebrow="Journeys"
-        title="An atlas of places worth the long way round."
-        description="Every expedition, mapped. Pick a pin, read the story, steal the itinerary."
+        variant="atlas"
+        eyebrow={travelPage.hero.eyebrow}
+        title={travelPage.hero.title}
+        description={travelPage.hero.description}
+        image={travelPage.hero.image}
+        metaTag={travelPage.hero.metaTag}
+        stats={travelPage.hero.stats}
       />
       <Section className="pt-4">
         <Container>

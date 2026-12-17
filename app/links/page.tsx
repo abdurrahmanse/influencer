@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
+import { linksPage } from "@/data/links";
 import { BioHub } from "@/modules/links/components/bio-hub";
 
-export const metadata: Metadata = {
-  title: "Links",
-  description: "All official links, latest film, lookbook, gear kit and brand collaboration bookings for Aria Noor.",
-};
+export const metadata: Metadata = linksPage.metadata;
 
 export default function LinksPage() {
   return <BioHub />;

@@ -9,8 +9,40 @@ export type Post = {
   category: PostCategory;
   date: string;
   art: { seed: string; variant: ArtVariant };
+  image?: string;
   body: string;
 };
+
+export const blogPage = {
+  metadata: {
+    title: "Journal",
+    description: "Field notes, gear, guides and honest creator life.",
+  },
+  hero: {
+    eyebrow: "The journal",
+    title: "Slow stories for fast-moving lives.",
+    description: "Field notes from the road, the gear that survives it, and the honest side of creating for a living.",
+    image: "/images/santorini-dawn.png",
+    metaTag: "FIELD JOURNAL · VOL VI",
+  },
+  searchPlaceholder: "Search journal…",
+  emptyState: {
+    title: "No stories match that search",
+    description: "Try a different keyword or browse all journal categories.",
+    actionLabel: "Clear filters",
+  },
+  article: {
+    backLabel: "Journal",
+    tocHeading: "In this story",
+    gearCalloutPrefix: "Looking for gear mentioned?",
+    gearCalloutLink: "Inspect the 35L Pack →",
+    newsletterHeading: "Enjoyed this story?",
+    newsletterDescription: "Get the next one in your inbox, plus a few places nobody told you about.",
+    relatedHeading: "Keep reading",
+  },
+} as const;
+
+export const postCategories = ["All", "Field Notes", "Gear", "Creator Life", "Guides"] as const;
 
 export const posts: readonly Post[] = [
   {
@@ -20,6 +52,7 @@ export const posts: readonly Post[] = [
     category: "Field Notes",
     date: "2026-09-20",
     art: { seed: "sahara-notes", variant: "landscape" },
+    image: "/images/sahara-dunes.png",
     body: `## The loudest quiet
 
 At 2 a.m. in Erg Chebbi I realised I could hear my own pulse. No engines, no wind, no phone. Just a dune settling grain by grain.
@@ -45,6 +78,7 @@ Audiences do not remember settings. They remember **how a place made you feel**.
     category: "Gear",
     date: "2026-08-02",
     art: { seed: "kit", variant: "orbit" },
+    image: "/images/creator-kit.png",
     body: `## The rule: one bag
 
 If it does not fit in a single 35L backpack, it does not travel. Here is the final list.
@@ -72,6 +106,7 @@ Buy for the *story you tell most*, not the one you imagine telling.`,
     category: "Guides",
     date: "2026-07-11",
     art: { seed: "kyoto-guide", variant: "orbit" },
+    image: "/images/kyoto-night.png",
     body: `## Start early, end late
 
 Kyoto belongs to the early risers. Be at **Fushimi Inari** by 5 a.m. and the gates are yours alone.
@@ -97,6 +132,7 @@ Go slowly. The city rewards it.`,
     category: "Creator Life",
     date: "2026-05-27",
     art: { seed: "growth", variant: "abstract" },
+    image: "/images/iceland-road.png",
     body: `## It was never one viral video
 
 People ask for the hack. There isn't one. There is **consistency**, **craft** and **care**.
@@ -120,6 +156,7 @@ Post less, make it better, and answer every comment for the first hour.`,
     category: "Guides",
     date: "2026-04-08",
     art: { seed: "packing", variant: "portrait" },
+    image: "/images/lookbook-couture.png",
     body: `## Capsule, not closet
 
 Seven tops, three bottoms, one jacket that works in rain, wind and a nice dinner.
@@ -139,6 +176,7 @@ Travel is easier when your bag is lighter than your plans.`,
     category: "Creator Life",
     date: "2026-02-19",
     art: { seed: "burnout", variant: "portrait" },
+    image: "/images/portrait-studio.png",
     body: `## The quiet crash
 
 In 2024 I woke up in a beautiful hotel in Lisbon and felt nothing. The work I loved had turned into a to-do list.
@@ -154,7 +192,5 @@ In 2024 I woke up in a beautiful hotel in Lisbon and felt nothing. The work I lo
 Slower, kinder to myself, and more creative than I have ever been. If you are in it too: *you are allowed to rest.*`,
   },
 ];
-
-export const postCategories = ["All", "Field Notes", "Gear", "Creator Life", "Guides"] as const;
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);

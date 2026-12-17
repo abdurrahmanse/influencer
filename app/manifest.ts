@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/shared/config/site";
+import { site } from "@/data/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: site.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#0b0710",
-    theme_color: "#ff5a3c",
+    background_color: site.manifestColors.background,
+    theme_color: site.manifestColors.theme,
   };
 }

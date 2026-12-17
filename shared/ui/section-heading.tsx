@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Eyebrow } from "@/shared/components/eyebrow";
 import { cn } from "@/shared/lib/cn";
 import { Reveal } from "./reveal";
 import { SplitHeading } from "./split-heading";
@@ -30,10 +31,7 @@ export function SectionHeading({
     >
       <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
         <Reveal variant="blur">
-          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-primary">
-            <span className="h-px w-10 bg-primary" />
-            {eyebrow}
-          </p>
+          <Eyebrow className={cn("mb-4", align === "center" && "justify-center")}>{eyebrow}</Eyebrow>
         </Reveal>
         <SplitHeading
           text={title}

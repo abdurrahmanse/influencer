@@ -1,13 +1,14 @@
 "use client";
 
-import { ArrowUpDown, Search } from "lucide-react";
+import { ArrowUpDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
+import { videoCategories, videoPlatforms, videos, videosPage } from "@/data/videos";
+import { ChoicePills } from "@/shared/components/choice-pills";
+import { SearchInput } from "@/shared/components/search-input";
 import { Button } from "@/shared/ui/button";
 import { EmptyState } from "@/shared/ui/empty-state";
 import { FilterTabs } from "@/shared/ui/filter-tabs";
-import { Input } from "@/shared/ui/input";
-import { videoCategories, videos } from "../data";
 import { VideoCard } from "./video-card";
 
 export function VideoGrid() {
@@ -39,31 +40,21 @@ export function VideoGrid() {
         />
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="relative min-w-56 flex-1 sm:flex-initial">
-            <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-subtle" />
-            <Input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search films…"
-              aria-label="Search films"
-              className="h-11 rounded-full pl-10"
-            />
-          </div>
+          <SearchInput
+            value={query}
+            onChange={setQuery}
+            placeholder={videosPage.searchPlaceholder}
+            ariaLabel={videosPage.searchPlaceholder}
+            className="min-w-56 flex-1 sm:flex-initial"
+          />
 
-          <div className="glass inline-flex rounded-full p-1">
-            {(["all", "youtube", "facebook"] as const).map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => setPlatform(p)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold capitalize transition-colors ${
-                  platform === p ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {p}
-              </button>
-            ))}
-          </div>
+          <ChoicePills
+            ariaLabel="Platform filter"
+            size="sm"
+            options={videoPlatforms}
+            value={platform}
+            onChange={(v) => v && setPlatform(v)}
+          />
 
           <Button
             variant="glass"
@@ -79,9 +70,9 @@ export function VideoGrid() {
 
       {filtered.length === 0 ? (
         <EmptyState
-          title="No matching films"
-          description="Try clearing your search query or switching to another category."
-          actionLabel="Reset filters"
+          title={videosPage.emptyState.title}
+          description={videosPage.emptyState.description}
+          actionLabel={videosPage.emptyState.actionLabel}
           onAction={resetAll}
         />
       ) : (

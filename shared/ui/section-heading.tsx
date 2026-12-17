@@ -30,8 +30,8 @@ export function SectionHeading({
     >
       <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
         <Reveal variant="blur">
-          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-accent">
-            <span className="h-px w-10 bg-accent" />
+          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-primary">
+            <span className="h-px w-10 bg-primary" />
             {eyebrow}
           </p>
         </Reveal>
@@ -41,7 +41,7 @@ export function SectionHeading({
         />
         {description && (
           <Reveal delay={0.15}>
-            <p className="mt-5 text-lg leading-relaxed text-muted text-pretty">{description}</p>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty">{description}</p>
           </Reveal>
         )}
       </div>

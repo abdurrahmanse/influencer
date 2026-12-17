@@ -27,13 +27,13 @@ export function FilterTabs({ options, value, onValueChange, children, className 
               value={option.value}
               className={cn(
                 "relative rounded-full px-5 py-2 text-sm font-semibold whitespace-nowrap transition-colors",
-                active ? "text-accent-fg" : "text-muted hover:text-fg",
+                active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
               )}
             >
               {active && (
                 <motion.span
                   layoutId={layoutId}
-                  className="absolute inset-0 rounded-full bg-gradient-to-r from-accent to-accent-2"
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-primary to-brand-2"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
               )}

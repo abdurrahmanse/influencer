@@ -12,7 +12,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <Toaster
         position="bottom-right"
         toastOptions={{
-          className: "!glass-strong !rounded-2xl !text-fg !font-sans",
+          className: "!glass-strong !rounded-2xl !text-foreground !font-sans",
         }}
       />
     </ThemeProvider>

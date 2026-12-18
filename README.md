@@ -2,8 +2,6 @@
 
 An editorial, motion-driven portfolio platform built for modern travel creators, video storytellers, and fashion models.
 
-**Next.js 16** · **React 19** · **TypeScript** · **Tailwind CSS v4** · **shadcn/ui & Radix UI** · **Three.js** · **GSAP**
-
 ---
 
 ## What It Is
@@ -25,19 +23,19 @@ Most creators outgrow basic link-in-bio pages or rigid one-page templates. Brand
 
 ## Routes
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Editorial magazine hero, cinema stage, lookbook spread, travel showcase & social bento |
-| `/about` | Creator story, career timeline, principles & awards |
-| `/videos` | Searchable film archive with chapter-scrubbing preview player |
-| `/lookbook` | Fashion & modeling showcase with outfit breakdown drawer |
-| `/travel` | Interactive dotted world map + expedition itineraries (`/travel/[slug]`) |
-| `/blog` | Searchable Markdown field journal with reading progress & TOC (`/blog/[slug]`) |
-| `/gallery` | Masonry / uniform photography wall with EXIF tags & fullscreen lightbox |
-| `/gear` | 35L carry-on filmmaking kit with live weight tracker & Markdown export |
-| `/collab` | Recharts audience analytics, KPI benchmarks, packages & printable Media Kit |
-| `/links` | Mobile-first link-in-bio hub with featured premiere & newsletter |
-| `/contact` | Validated inquiry form, 2027 booking availability & confirmation receipt |
+| Route       | Purpose                                                                                |
+| ----------- | -------------------------------------------------------------------------------------- |
+| `/`         | Editorial magazine hero, cinema stage, lookbook spread, travel showcase & social bento |
+| `/about`    | Creator story, career timeline, principles & awards                                    |
+| `/videos`   | Searchable film archive with chapter-scrubbing preview player                          |
+| `/lookbook` | Fashion & modeling showcase with outfit breakdown drawer                               |
+| `/travel`   | Interactive dotted world map + expedition itineraries (`/travel/[slug]`)               |
+| `/blog`     | Searchable Markdown field journal with reading progress & TOC (`/blog/[slug]`)         |
+| `/gallery`  | Masonry / uniform photography wall with EXIF tags & fullscreen lightbox                |
+| `/gear`     | 35L carry-on filmmaking kit with live weight tracker & Markdown export                 |
+| `/collab`   | Recharts audience analytics, KPI benchmarks, packages & printable Media Kit            |
+| `/links`    | Mobile-first link-in-bio hub with featured premiere & newsletter                       |
+| `/contact`  | Validated inquiry form, 2027 booking availability & confirmation receipt               |
 
 ---
 

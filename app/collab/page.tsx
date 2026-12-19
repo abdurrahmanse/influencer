@@ -68,7 +68,10 @@ export default function CollabPage() {
 
       <Section className="pt-0">
         <Container>
-          <SectionHeading eyebrow={collabPage.processSection.eyebrow} title={collabPage.processSection.title} />
+          <SectionHeading
+            eyebrow={collabPage.processSection.eyebrow}
+            title={collabPage.processSection.title}
+          />
           <ProcessSteps />
         </Container>
       </Section>

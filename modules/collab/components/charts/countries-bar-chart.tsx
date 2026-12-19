@@ -15,7 +15,11 @@ export function CountriesBarChart({ palette }: { palette: readonly string[] }) {
       <CardContent className="pb-6">
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-            <BarChart data={topCountries as unknown as object[]} layout="vertical" margin={{ left: 24, right: 16 }}>
+            <BarChart
+              data={topCountries as unknown as object[]}
+              layout="vertical"
+              margin={{ left: 24, right: 16 }}
+            >
               <XAxis type="number" hide />
               <YAxis
                 type="category"

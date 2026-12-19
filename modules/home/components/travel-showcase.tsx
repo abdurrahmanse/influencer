@@ -147,7 +147,8 @@ export function TravelShowcase() {
         <div>
           <Eyebrow className="mb-3">{section.eyebrow}</Eyebrow>
           <h2 className="max-w-2xl font-display text-4xl leading-[1.03] font-medium tracking-tight text-balance sm:text-6xl">
-            {section.titlePrefix} <span className="text-gradient-animated italic">{section.titleHighlight}</span>
+            {section.titlePrefix}{" "}
+            <span className="text-gradient-animated italic">{section.titleHighlight}</span>
           </h2>
         </div>
 

@@ -14,13 +14,7 @@ export type InquiryReceiptData = {
   budget?: string;
 };
 
-export function InquiryReceipt({
-  receipt,
-  onReset,
-}: {
-  receipt: InquiryReceiptData;
-  onReset: () => void;
-}) {
+export function InquiryReceipt({ receipt, onReset }: { receipt: InquiryReceiptData; onReset: () => void }) {
   return (
     <div className="space-y-6">
       <Alert variant="success" className="p-6">
@@ -31,8 +25,8 @@ export function InquiryReceipt({
         <AlertDescription className="mt-2 space-y-3 text-base">
           <p>
             Thank you, <strong className="text-foreground">{receipt.name}</strong>. Your{" "}
-            <strong className="text-foreground">{receipt.topic}</strong> note has been queued and a confirmation copy
-            is set for <strong className="text-foreground">{receipt.email}</strong>.
+            <strong className="text-foreground">{receipt.topic}</strong> note has been queued and a
+            confirmation copy is set for <strong className="text-foreground">{receipt.email}</strong>.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             <Badge variant="glass">{receipt.topic}</Badge>

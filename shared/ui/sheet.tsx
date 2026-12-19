@@ -42,8 +42,7 @@ const sheetVariants = cva(
       side: {
         right:
           "inset-y-3 right-3 w-[min(94vw,28rem)] rounded-3xl data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right",
-        left:
-          "inset-y-3 left-3 w-[min(94vw,28rem)] rounded-3xl data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left",
+        left: "inset-y-3 left-3 w-[min(94vw,28rem)] rounded-3xl data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left",
         bottom:
           "inset-x-3 bottom-3 max-h-[85vh] rounded-3xl data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
       },
@@ -77,7 +76,9 @@ function SheetContent({
 }
 
 function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="sheet-header" className={cn("flex flex-col gap-1.5 p-6 pb-2", className)} {...props} />;
+  return (
+    <div data-slot="sheet-header" className={cn("flex flex-col gap-1.5 p-6 pb-2", className)} {...props} />
+  );
 }
 
 function SheetTitle({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Title>) {
@@ -101,7 +102,22 @@ function SheetDescription({ className, ...props }: React.ComponentProps<typeof S
 }
 
 function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="sheet-footer" className={cn("mt-auto flex flex-col gap-2 p-6 pt-3", className)} {...props} />;
+  return (
+    <div
+      data-slot="sheet-footer"
+      className={cn("mt-auto flex flex-col gap-2 p-6 pt-3", className)}
+      {...props}
+    />
+  );
 }
 
-export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter };
+export {
+  Sheet,
+  SheetTrigger,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetFooter,
+};

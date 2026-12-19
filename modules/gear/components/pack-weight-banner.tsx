@@ -37,7 +37,8 @@ export function PackWeightBanner({
             <Weight className="size-4" /> {gearPage.bannerEyebrow}
           </p>
           <h2 className="font-display text-2xl font-medium sm:text-3xl">
-            Core essentials weigh <span className="text-gradient">{(essentialGrams / 1000).toFixed(2)} kg</span> of{" "}
+            Core essentials weigh{" "}
+            <span className="text-gradient">{(essentialGrams / 1000).toFixed(2)} kg</span> of{" "}
             {(TARGET_CARRYON_GRAMS / 1000).toFixed(1)} kg limit
           </h2>
           <p className="text-sm text-muted-foreground">

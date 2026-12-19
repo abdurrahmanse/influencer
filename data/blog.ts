@@ -21,7 +21,8 @@ export const blogPage = {
   hero: {
     eyebrow: "The journal",
     title: "Slow stories for fast-moving lives.",
-    description: "Field notes from the road, the gear that survives it, and the honest side of creating for a living.",
+    description:
+      "Field notes from the road, the gear that survives it, and the honest side of creating for a living.",
     image: "/images/santorini-dawn.jpg",
     metaTag: "FIELD JOURNAL · VOL VI",
   },

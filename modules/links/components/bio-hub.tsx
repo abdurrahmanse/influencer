@@ -24,7 +24,12 @@ export function BioHub() {
         <Link href="/videos" className="group mt-10 block">
           <Card variant="strong" className="overflow-hidden border-gradient p-2">
             <div className="relative aspect-video overflow-hidden rounded-2xl">
-              <ArtImage src={latest.image} seed={latest.art.seed} variant={latest.art.variant} alt={latest.title} />
+              <ArtImage
+                src={latest.image}
+                seed={latest.art.seed}
+                variant={latest.art.variant}
+                alt={latest.title}
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
               <Badge variant="glass" className="absolute top-3 left-3 text-white">
                 <Play className="fill-current" /> {linksPage.newReleaseBadge}

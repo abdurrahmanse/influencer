@@ -56,7 +56,11 @@ export function LookbookPreview() {
                     </Badge>
                     <span className="flex -space-x-1.5">
                       {heroLook.palette.map((c) => (
-                        <span key={c} className="size-5 rounded-full ring-2 ring-black/40" style={{ background: c }} />
+                        <span
+                          key={c}
+                          className="size-5 rounded-full ring-2 ring-black/40"
+                          style={{ background: c }}
+                        />
                       ))}
                     </span>
                   </div>

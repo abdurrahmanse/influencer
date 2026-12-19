@@ -49,14 +49,21 @@ export function LookDetailSheet({ look, saved, onClose, onToggleSave }: LookDeta
             <ScrollArea className="flex-1 px-6 py-5">
               <div className="space-y-6 pb-4">
                 <div className="glass relative aspect-[4/3] overflow-hidden rounded-2xl">
-                  <ArtImage src={look.image} seed={look.art.seed} variant={look.art.variant} alt={look.title} />
+                  <ArtImage
+                    src={look.image}
+                    seed={look.art.seed}
+                    variant={look.art.variant}
+                    alt={look.title}
+                  />
                 </div>
 
                 <p className="text-sm leading-relaxed text-muted-foreground">{look.notes}</p>
 
                 <div className="grid grid-cols-2 gap-3 rounded-2xl border p-4 text-sm">
                   <div>
-                    <p className="text-[11px] font-bold tracking-widest text-subtle uppercase">Photographer</p>
+                    <p className="text-[11px] font-bold tracking-widest text-subtle uppercase">
+                      Photographer
+                    </p>
                     <p className="mt-1 flex items-center gap-1.5 font-semibold">
                       <Camera className="size-3.5 text-primary" /> {look.photographer}
                     </p>
@@ -65,7 +72,11 @@ export function LookDetailSheet({ look, saved, onClose, onToggleSave }: LookDeta
                     <p className="text-[11px] font-bold tracking-widest text-subtle uppercase">Palette</p>
                     <div className="mt-1.5 flex gap-1.5">
                       {look.palette.map((c) => (
-                        <span key={c} className="size-5 rounded-full ring-1 ring-border" style={{ background: c }} />
+                        <span
+                          key={c}
+                          className="size-5 rounded-full ring-1 ring-border"
+                          style={{ background: c }}
+                        />
                       ))}
                     </div>
                   </div>
@@ -84,7 +95,9 @@ export function LookDetailSheet({ look, saved, onClose, onToggleSave }: LookDeta
                         className="glass flex items-center justify-between gap-3 rounded-2xl px-4 py-3"
                       >
                         <div>
-                          <p className="text-[11px] font-bold tracking-wider text-primary uppercase">{p.slot}</p>
+                          <p className="text-[11px] font-bold tracking-wider text-primary uppercase">
+                            {p.slot}
+                          </p>
                           <p className="font-semibold">{p.item}</p>
                         </div>
                         <span className="text-xs text-muted-foreground">{p.brand}</span>

@@ -43,7 +43,13 @@ export default function ContactPage() {
                 href={`mailto:${site.email}`}
                 bare
               />
-              <InfoTile icon={MapPin} label={contactPage.locationLabel} value={site.location} tone="violet" bare />
+              <InfoTile
+                icon={MapPin}
+                label={contactPage.locationLabel}
+                value={site.location}
+                tone="violet"
+                bare
+              />
             </Card>
             <AvailabilityCard />
             <Card className="gap-3 p-6">

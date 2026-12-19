@@ -59,7 +59,11 @@ export function SurfacePicker() {
           <p className="text-sm font-semibold">Cinema Film Grain</p>
           <p className="text-xs text-muted-foreground">Subtle 35mm texture overlay</p>
         </div>
-        <Switch checked={grainEnabled} onCheckedChange={setGrainEnabled} aria-label="Toggle film grain overlay" />
+        <Switch
+          checked={grainEnabled}
+          onCheckedChange={setGrainEnabled}
+          aria-label="Toggle film grain overlay"
+        />
       </div>
     </div>
   );

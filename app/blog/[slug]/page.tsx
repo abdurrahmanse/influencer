@@ -92,7 +92,15 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
       <Container className="max-w-5xl">
         <div className="glass relative aspect-[21/9] overflow-hidden rounded-[2rem]">
-          <ArtImage src={post.image} seed={post.art.seed} variant={post.art.variant} alt={post.title} width={1400} height={600} priority />
+          <ArtImage
+            src={post.image}
+            seed={post.art.seed}
+            variant={post.art.variant}
+            alt={post.title}
+            width={1400}
+            height={600}
+            priority
+          />
         </div>
       </Container>
 
@@ -101,7 +109,9 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         <PostBody markdown={post.body} />
         <Separator className="my-14" />
         <PagerNav
-          prev={prevPost && { href: `/blog/${prevPost.slug}`, label: "Previous story", title: prevPost.title }}
+          prev={
+            prevPost && { href: `/blog/${prevPost.slug}`, label: "Previous story", title: prevPost.title }
+          }
           next={nextPost && { href: `/blog/${nextPost.slug}`, label: "Next story", title: nextPost.title }}
           className="mb-12"
         />

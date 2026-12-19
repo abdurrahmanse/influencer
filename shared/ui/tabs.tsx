@@ -12,7 +12,10 @@ function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimi
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
-      className={cn("glass no-scrollbar inline-flex w-fit max-w-full gap-1 overflow-x-auto rounded-full p-1.5", className)}
+      className={cn(
+        "glass no-scrollbar inline-flex w-fit max-w-full gap-1 overflow-x-auto rounded-full p-1.5",
+        className,
+      )}
       {...props}
     />
   );
@@ -32,7 +35,13 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
 }
 
 function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
-  return <TabsPrimitive.Content data-slot="tabs-content" className={cn("flex-1 outline-none", className)} {...props} />;
+  return (
+    <TabsPrimitive.Content
+      data-slot="tabs-content"
+      className={cn("flex-1 outline-none", className)}
+      {...props}
+    />
+  );
 }
 
 export { Tabs, TabsList, TabsTrigger, TabsContent };

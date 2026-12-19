@@ -17,7 +17,11 @@ import { Textarea } from "@/shared/ui/textarea";
 import { contactSchema, type ContactValues } from "../schema";
 import { InquiryReceipt, type InquiryReceiptData } from "./inquiry-receipt";
 
-export function ContactForm({ defaultTopic = "Brand partnership" }: { defaultTopic?: ContactValues["topic"] }) {
+export function ContactForm({
+  defaultTopic = "Brand partnership",
+}: {
+  defaultTopic?: ContactValues["topic"];
+}) {
   const [receipt, setReceipt] = useState<InquiryReceiptData | null>(null);
   const { formCopy } = contactPage;
 
@@ -85,7 +89,12 @@ export function ContactForm({ defaultTopic = "Brand partnership" }: { defaultTop
               <FormItem>
                 <FormLabel>{formCopy.emailLabel}</FormLabel>
                 <FormControl>
-                  <Input type="email" placeholder={formCopy.emailPlaceholder} autoComplete="email" {...field} />
+                  <Input
+                    type="email"
+                    placeholder={formCopy.emailPlaceholder}
+                    autoComplete="email"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>

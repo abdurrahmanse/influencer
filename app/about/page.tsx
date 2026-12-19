@@ -32,7 +32,10 @@ export default function AboutPage() {
 
       <Section>
         <Container>
-          <SectionHeading eyebrow={aboutPage.timelineSection.eyebrow} title={aboutPage.timelineSection.title} />
+          <SectionHeading
+            eyebrow={aboutPage.timelineSection.eyebrow}
+            title={aboutPage.timelineSection.title}
+          />
           <Timeline items={milestones} variant="featured" className="mx-auto max-w-3xl" />
         </Container>
       </Section>

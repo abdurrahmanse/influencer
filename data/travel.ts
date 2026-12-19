@@ -61,9 +61,21 @@ export const destinations: readonly Destination[] = [
       "Six days from Marrakech to the dunes of Erg Chebbi, sleeping in a nomad camp and filming the stars with nothing between the lens and the universe.",
     highlights: ["Erg Chebbi sunrise ride", "Nomad camp under the Milky Way", "Aït Benhaddou by drone"],
     itinerary: [
-      { day: "Day 1–2", title: "Marrakech to Ouarzazate", text: "Cross the High Atlas via Tizi n'Tichka and walk the clay streets of Aït Benhaddou." },
-      { day: "Day 3–4", title: "Dades Gorge to Merzouga", text: "Switchback roads, then the first dunes glowing at golden hour." },
-      { day: "Day 5–6", title: "Into the Erg", text: "Camel trek at dusk, drum circle, and a full night of astrophotography." },
+      {
+        day: "Day 1–2",
+        title: "Marrakech to Ouarzazate",
+        text: "Cross the High Atlas via Tizi n'Tichka and walk the clay streets of Aït Benhaddou.",
+      },
+      {
+        day: "Day 3–4",
+        title: "Dades Gorge to Merzouga",
+        text: "Switchback roads, then the first dunes glowing at golden hour.",
+      },
+      {
+        day: "Day 5–6",
+        title: "Into the Erg",
+        text: "Camel trek at dusk, drum circle, and a full night of astrophotography.",
+      },
     ],
     art: { seed: "sahara", variant: "landscape" },
     image: "/images/sahara-dunes.jpg",
@@ -83,9 +95,21 @@ export const destinations: readonly Destination[] = [
       "Nine slow days between Fushimi Inari before sunrise, Arashiyama in fog and tiny kissaten that have not changed since 1962.",
     highlights: ["Fushimi Inari at 5 a.m.", "Tea ceremony in Uji", "Gion alleys after midnight"],
     itinerary: [
-      { day: "Day 1–3", title: "Higashiyama", text: "Old wooden lanes, Kiyomizu-dera and the best matcha I have ever tasted." },
-      { day: "Day 4–6", title: "Arashiyama & Uji", text: "Bamboo in morning fog, river boats and a private tea lesson." },
-      { day: "Day 7–9", title: "Night Kyoto", text: "Lantern-lit Pontocho, hidden jazz bars and the film that started it all." },
+      {
+        day: "Day 1–3",
+        title: "Higashiyama",
+        text: "Old wooden lanes, Kiyomizu-dera and the best matcha I have ever tasted.",
+      },
+      {
+        day: "Day 4–6",
+        title: "Arashiyama & Uji",
+        text: "Bamboo in morning fog, river boats and a private tea lesson.",
+      },
+      {
+        day: "Day 7–9",
+        title: "Night Kyoto",
+        text: "Lantern-lit Pontocho, hidden jazz bars and the film that started it all.",
+      },
     ],
     art: { seed: "kyoto", variant: "orbit" },
     image: "/images/kyoto-night.jpg",
@@ -106,7 +130,11 @@ export const destinations: readonly Destination[] = [
     highlights: ["Jökulsárlón glacier lagoon", "Seljalandsfoss walk-behind", "Midnight sun in Mývatn"],
     itinerary: [
       { day: "Day 1–2", title: "South Coast", text: "Skógafoss, Reynisfjara and a very windy first night." },
-      { day: "Day 3–5", title: "East Fjords & North", text: "Empty roads, reindeer and the sulphur steam of Námaskarð." },
+      {
+        day: "Day 3–5",
+        title: "East Fjords & North",
+        text: "Empty roads, reindeer and the sulphur steam of Námaskarð.",
+      },
       { day: "Day 6–7", title: "Snæfellsnes", text: "Lava fields, Kirkjufell and a final soak at dawn." },
     ],
     art: { seed: "iceland", variant: "landscape" },
@@ -127,8 +155,16 @@ export const destinations: readonly Destination[] = [
       "Five days finding the version of Santorini that exists before 8 a.m. and after the last cruise ship leaves.",
     highlights: ["Imerovigli sunrise", "Amoudi Bay swim", "Wine tasting at Santo"],
     itinerary: [
-      { day: "Day 1–2", title: "Fira to Oia trail", text: "The 10 km caldera walk with sea on one side and whitewash on the other." },
-      { day: "Day 3–5", title: "South & Vineyards", text: "Red Beach, Akrotiri and sunset wine on volcanic soil." },
+      {
+        day: "Day 1–2",
+        title: "Fira to Oia trail",
+        text: "The 10 km caldera walk with sea on one side and whitewash on the other.",
+      },
+      {
+        day: "Day 3–5",
+        title: "South & Vineyards",
+        text: "Red Beach, Akrotiri and sunset wine on volcanic soil.",
+      },
     ],
     art: { seed: "santorini", variant: "landscape" },
     image: "/images/santorini-dawn.jpg",
@@ -149,7 +185,11 @@ export const destinations: readonly Destination[] = [
     highlights: ["Ratargul swamp boat ride", "Tea garden sunrise", "Jaflong stone river"],
     itinerary: [
       { day: "Day 1–2", title: "Tea country", text: "Srimangal's seven-layer tea and rain on the leaves." },
-      { day: "Day 3–4", title: "Ratargul & Jaflong", text: "Paddling through flooded forest, then crystal rivers at the border." },
+      {
+        day: "Day 3–4",
+        title: "Ratargul & Jaflong",
+        text: "Paddling through flooded forest, then crystal rivers at the border.",
+      },
     ],
     art: { seed: "sylhet", variant: "abstract" },
     image: "/images/dhaka-food.jpg",

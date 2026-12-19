@@ -16,7 +16,12 @@ type SocialLinksProps = {
 export function SocialLinks({ variant = "pills", showFollowers = true, className }: SocialLinksProps) {
   if (variant === "bar") {
     return (
-      <Card className={cn("flex flex-col items-stretch divide-y sm:flex-row sm:divide-x sm:divide-y-0", className)}>
+      <Card
+        className={cn(
+          "flex flex-col items-stretch divide-y sm:flex-row sm:divide-x sm:divide-y-0",
+          className,
+        )}
+      >
         {socials.map((s) => {
           const Icon = socialIcons[s.id];
           return (

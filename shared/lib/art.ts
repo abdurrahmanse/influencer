@@ -68,12 +68,7 @@ function mountain(
   return `<path d="${d}" fill="${color}" fill-opacity="${opacity}" stroke-linejoin="round"/>`;
 }
 
-export function artSvg({
-  seed,
-  width = 800,
-  height = 1000,
-  variant = "abstract",
-}: ArtOptions) {
+export function artSvg({ seed, width = 800, height = 1000, variant = "abstract" }: ArtOptions) {
   const rng = createRng(hashString(seed));
   const [bg, c1, c2, c3] = paletteFor(seed);
   const id = `a${hashString(seed + variant).toString(36)}`;

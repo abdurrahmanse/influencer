@@ -42,8 +42,20 @@ export default async function DestinationPage({ params }: PageProps<"/travel/[sl
       <DestinationStory destination={destination} />
       <Container className="pb-16">
         <PagerNav
-          prev={prevDest && { href: `/travel/${prevDest.slug}`, label: "Previous journey", title: `${prevDest.name}, ${prevDest.country}` }}
-          next={nextDest && { href: `/travel/${nextDest.slug}`, label: "Next journey", title: `${nextDest.name}, ${nextDest.country}` }}
+          prev={
+            prevDest && {
+              href: `/travel/${prevDest.slug}`,
+              label: "Previous journey",
+              title: `${prevDest.name}, ${prevDest.country}`,
+            }
+          }
+          next={
+            nextDest && {
+              href: `/travel/${nextDest.slug}`,
+              label: "Next journey",
+              title: `${nextDest.name}, ${nextDest.country}`,
+            }
+          }
         />
       </Container>
       <Section className="pt-0">

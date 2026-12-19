@@ -41,7 +41,9 @@ export function DestinationStory({ destination }: { destination: Destination }) 
         <div className="mt-20 grid gap-16 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <Reveal>
-              <h2 className="font-display text-4xl font-medium tracking-tight">{travelPage.detail.storyHeading}</h2>
+              <h2 className="font-display text-4xl font-medium tracking-tight">
+                {travelPage.detail.storyHeading}
+              </h2>
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{destination.summary}</p>
             </Reveal>
             <Reveal delay={0.1}>

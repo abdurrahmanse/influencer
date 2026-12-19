@@ -25,7 +25,13 @@ export function GrowthAreaChart({ palette }: { palette: readonly string[] }) {
                 ))}
               </defs>
               <CartesianGrid stroke="var(--border)" vertical={false} />
-              <XAxis dataKey="month" tickLine={false} axisLine={false} stroke="var(--muted-foreground)" fontSize={12} />
+              <XAxis
+                dataKey="month"
+                tickLine={false}
+                axisLine={false}
+                stroke="var(--muted-foreground)"
+                fontSize={12}
+              />
               <YAxis tickLine={false} axisLine={false} stroke="var(--muted-foreground)" fontSize={12} />
               <Tooltip contentStyle={chartTooltipStyle} cursor={{ stroke: "var(--border)" }} />
               {(["youtube", "facebook", "instagram"] as const).map((key, i) => (

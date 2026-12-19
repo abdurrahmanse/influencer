@@ -33,7 +33,11 @@ export function PalettePicker() {
               <div className="flex items-center justify-between">
                 <span className="flex -space-x-1.5">
                   {t.swatch.map((c) => (
-                    <span key={c} className="size-4 rounded-full ring-2 ring-popover" style={{ background: c }} />
+                    <span
+                      key={c}
+                      className="size-4 rounded-full ring-2 ring-popover"
+                      style={{ background: c }}
+                    />
                   ))}
                 </span>
                 {selected && <Check className="size-4 text-primary" />}

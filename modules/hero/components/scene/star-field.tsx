@@ -26,7 +26,14 @@ export function StarField() {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial color={colors.brand2} size={0.018} sizeAttenuation transparent opacity={0.8} depthWrite={false} />
+      <pointsMaterial
+        color={colors.brand2}
+        size={0.018}
+        sizeAttenuation
+        transparent
+        opacity={0.8}
+        depthWrite={false}
+      />
     </points>
   );
 }

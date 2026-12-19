@@ -13,7 +13,10 @@ export function Packages() {
       {packages.map((pkg, i) => (
         <Reveal key={pkg.id} delay={i * 0.1}>
           <TiltCard max={5}>
-            <Card variant={pkg.highlighted ? "strong" : "glass"} className={`h-full ${pkg.highlighted ? "border-gradient" : ""}`}>
+            <Card
+              variant={pkg.highlighted ? "strong" : "glass"}
+              className={`h-full ${pkg.highlighted ? "border-gradient" : ""}`}
+            >
               <CardHeader className="pt-8">
                 {pkg.highlighted && <Badge className="mb-2 w-fit">Most popular</Badge>}
                 <CardTitle className="text-3xl">{pkg.name}</CardTitle>

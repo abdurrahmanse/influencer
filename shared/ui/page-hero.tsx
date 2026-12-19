@@ -31,7 +31,9 @@ function HeroStatsRow({ stats }: { stats?: readonly HeroStat[] }) {
       {stats.map((s) => (
         <div key={s.label} className="glass rounded-2xl px-4 py-2.5">
           <p className="font-display text-xl font-medium text-primary">{s.value}</p>
-          <p className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">{s.label}</p>
+          <p className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
+            {s.label}
+          </p>
         </div>
       ))}
     </div>
@@ -52,7 +54,14 @@ export function PageHero({
     return (
       <section className="relative flex min-h-[72dvh] items-end overflow-hidden pt-36 pb-16 sm:pt-44">
         {image && (
-          <ArtImage src={image} seed={eyebrow} variant="landscape" alt={title} priority className="scale-105 opacity-70" />
+          <ArtImage
+            src={image}
+            seed={eyebrow}
+            variant="landscape"
+            alt={title}
+            priority
+            className="scale-105 opacity-70"
+          />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-black/45" />
         <div className="viewfinder-corners pointer-events-none absolute inset-4 sm:inset-8" />
@@ -76,12 +85,18 @@ export function PageHero({
           <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             {description && (
               <Reveal delay={0.45}>
-                <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{description}</p>
+                <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+                  {description}
+                </p>
               </Reveal>
             )}
             {stats && <HeroStatsRow stats={stats} />}
           </div>
-          {children && <Reveal delay={0.65} className="mt-8">{children}</Reveal>}
+          {children && (
+            <Reveal delay={0.65} className="mt-8">
+              {children}
+            </Reveal>
+          )}
         </Container>
       </section>
     );
@@ -153,11 +168,17 @@ export function PageHero({
             />
             {description && (
               <Reveal delay={0.45}>
-                <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{description}</p>
+                <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+                  {description}
+                </p>
               </Reveal>
             )}
             <HeroStatsRow stats={stats} />
-            {children && <Reveal delay={0.65} className="mt-8">{children}</Reveal>}
+            {children && (
+              <Reveal delay={0.65} className="mt-8">
+                {children}
+              </Reveal>
+            )}
           </div>
 
           {image && (
@@ -207,11 +228,17 @@ export function PageHero({
           />
           {description && (
             <Reveal delay={0.45}>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{description}</p>
+              <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+                {description}
+              </p>
             </Reveal>
           )}
           <HeroStatsRow stats={stats} />
-          {children && <Reveal delay={0.65} className="mt-8">{children}</Reveal>}
+          {children && (
+            <Reveal delay={0.65} className="mt-8">
+              {children}
+            </Reveal>
+          )}
         </div>
 
         {image && (

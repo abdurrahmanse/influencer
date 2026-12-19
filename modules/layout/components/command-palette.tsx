@@ -95,7 +95,11 @@ export function CommandPalette() {
 
         <CommandGroup heading="Films">
           {videos.map((v) => (
-            <CommandItem key={v.slug} value={`film video ${v.title} ${v.category}`} onSelect={() => go("/videos")}>
+            <CommandItem
+              key={v.slug}
+              value={`film video ${v.title} ${v.category}`}
+              onSelect={() => go("/videos")}
+            >
               <Play />
               {v.title}
               <span className="ml-auto text-xs text-muted-foreground">{v.duration}</span>
@@ -114,7 +118,11 @@ export function CommandPalette() {
 
         <CommandGroup heading="Journeys">
           {destinations.map((d) => (
-            <CommandItem key={d.slug} value={`journey ${d.name} ${d.country}`} onSelect={() => go(`/travel/${d.slug}`)}>
+            <CommandItem
+              key={d.slug}
+              value={`journey ${d.name} ${d.country}`}
+              onSelect={() => go(`/travel/${d.slug}`)}
+            >
               <Camera />
               {d.name}, {d.country}
             </CommandItem>
@@ -183,7 +191,11 @@ export function CommandPalette() {
               {t.label} palette
               <span className="ml-auto flex -space-x-1.5">
                 {t.swatch.map((c) => (
-                  <span key={c} className="size-3.5 rounded-full ring-2 ring-popover" style={{ background: c }} />
+                  <span
+                    key={c}
+                    className="size-3.5 rounded-full ring-2 ring-popover"
+                    style={{ background: c }}
+                  />
                 ))}
               </span>
             </CommandItem>

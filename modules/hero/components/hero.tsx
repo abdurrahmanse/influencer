@@ -97,7 +97,11 @@ export function Hero() {
               </Magnetic>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.35, duration: 0.9 }}>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.35, duration: 0.9 }}
+            >
               <SocialLinks variant="pills" className="mt-10" />
             </motion.div>
           </div>
@@ -141,7 +145,9 @@ export function Hero() {
                     <p className="text-[10px] font-bold tracking-[0.2em] text-brand-2 uppercase">
                       {heroContent.latestFilmChip.eyebrow}
                     </p>
-                    <p className="truncate font-display text-base font-medium">{heroContent.latestFilmChip.title}</p>
+                    <p className="truncate font-display text-base font-medium">
+                      {heroContent.latestFilmChip.title}
+                    </p>
                   </div>
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-110">
                     <Play className="ml-0.5 size-3.5 fill-current" />

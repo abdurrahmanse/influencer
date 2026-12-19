@@ -5,12 +5,32 @@ export const RADIUS_THEME_KEY = "aria-radius-scale";
 export const GRAIN_KEY = "aria-film-grain";
 
 export const colorThemes = [
-  { id: "aurora", label: "Aurora", description: "Sunset coral & amber", swatch: ["#ff5a3c", "#ff9f1c", "#8b5cf6"] },
-  { id: "ocean", label: "Ocean", description: "Deep sea cyan & indigo", swatch: ["#0ea5e9", "#22d3ee", "#6366f1"] },
+  {
+    id: "aurora",
+    label: "Aurora",
+    description: "Sunset coral & amber",
+    swatch: ["#ff5a3c", "#ff9f1c", "#8b5cf6"],
+  },
+  {
+    id: "ocean",
+    label: "Ocean",
+    description: "Deep sea cyan & indigo",
+    swatch: ["#0ea5e9", "#22d3ee", "#6366f1"],
+  },
   { id: "forest", label: "Forest", description: "Emerald & lime", swatch: ["#10b981", "#a3e635", "#0d9488"] },
   { id: "royal", label: "Royal", description: "Violet & magenta", swatch: ["#a855f7", "#ec4899", "#6366f1"] },
-  { id: "gold", label: "Gold", description: "Warm editorial gold", swatch: ["#d4a017", "#f97316", "#b45309"] },
-  { id: "rose", label: "Obsidian Rose", description: "Editorial couture crimson", swatch: ["#e11d48", "#f59e0b", "#a855f7"] },
+  {
+    id: "gold",
+    label: "Gold",
+    description: "Warm editorial gold",
+    swatch: ["#d4a017", "#f97316", "#b45309"],
+  },
+  {
+    id: "rose",
+    label: "Obsidian Rose",
+    description: "Editorial couture crimson",
+    swatch: ["#e11d48", "#f59e0b", "#a855f7"],
+  },
 ] as const;
 
 export type ColorThemeId = (typeof colorThemes)[number]["id"];

@@ -62,7 +62,9 @@ export function SocialBento() {
                       <CreatorAvatar size="sm" className="ring-2 ring-white/30" />
                       <div>
                         <p className="text-sm font-semibold leading-none">{social.label}</p>
-                        <p className="mt-1 text-xs text-white/75">{formatCompact(social.followers)} followers</p>
+                        <p className="mt-1 text-xs text-white/75">
+                          {formatCompact(social.followers)} followers
+                        </p>
                       </div>
                     </div>
                     <span className="glass grid size-9 place-items-center rounded-full text-white transition-colors group-hover:bg-primary">
@@ -74,7 +76,13 @@ export function SocialBento() {
                     <Badge variant="glass" className="text-white">
                       {item.tag}
                     </Badge>
-                    <h3 className={i === 0 ? "font-display text-3xl leading-tight font-medium sm:text-4xl" : "font-display text-xl leading-snug font-medium"}>
+                    <h3
+                      className={
+                        i === 0
+                          ? "font-display text-3xl leading-tight font-medium sm:text-4xl"
+                          : "font-display text-xl leading-snug font-medium"
+                      }
+                    >
                       {item.title}
                     </h3>
                     <div className="flex items-center justify-between pt-2 text-xs text-white/75">

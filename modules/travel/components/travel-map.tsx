@@ -63,7 +63,9 @@ export function TravelMap({ destinations }: { destinations: readonly Destination
               className="absolute -translate-x-1/2 -translate-y-1/2 outline-none"
               style={{ left: `${d.map.x}%`, top: `${d.map.y}%` }}
             >
-              <span className={cn("absolute inset-0 rounded-full bg-primary/40", isActive && "animate-ping")} />
+              <span
+                className={cn("absolute inset-0 rounded-full bg-primary/40", isActive && "animate-ping")}
+              />
               <span
                 className={cn(
                   "relative block size-4 rounded-full border-2 border-background bg-primary transition-transform sm:size-5",
@@ -82,7 +84,12 @@ export function TravelMap({ destinations }: { destinations: readonly Destination
         className="glass-strong relative mt-6 flex flex-col gap-5 rounded-3xl p-4 sm:flex-row sm:items-center sm:p-5"
       >
         <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl sm:w-44">
-          <ArtImage src={current.image} seed={current.art.seed} variant={current.art.variant} alt={current.name} />
+          <ArtImage
+            src={current.image}
+            seed={current.art.seed}
+            variant={current.art.variant}
+            alt={current.name}
+          />
         </div>
 
         <div className="min-w-0 flex-1 space-y-2">

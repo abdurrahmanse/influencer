@@ -9,13 +9,7 @@ import { StatCard } from "@/shared/components/stat-card";
 import { formatCompact } from "@/shared/lib/format";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "@/shared/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/shared/ui/dialog";
 import { Separator } from "@/shared/ui/separator";
 
 export function MediaKitDialog() {

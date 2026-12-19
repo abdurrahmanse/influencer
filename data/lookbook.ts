@@ -51,7 +51,8 @@ export const looks: readonly LookbookItem[] = [
     client: "Aerolux Editorial",
     photographer: "Samiul Haque",
     year: 2026,
-    notes: "Sun-bleached terracotta silk layered over structured linen to catch high-desert wind without losing silhouette.",
+    notes:
+      "Sun-bleached terracotta silk layered over structured linen to catch high-desert wind without losing silhouette.",
     palette: ["#ff5a3c", "#f59e0b", "#2a1215"],
     pieces: [
       { slot: "Coat", item: "Draped Raw-Silk Trench", brand: "Maison Sol" },
@@ -71,7 +72,8 @@ export const looks: readonly LookbookItem[] = [
     client: "Voyant Nocturne",
     photographer: "Kenji Takahashi",
     year: 2026,
-    notes: "Architectural obsidian tailoring paired with brushed wool textures built for wet lantern-lit cobblestones.",
+    notes:
+      "Architectural obsidian tailoring paired with brushed wool textures built for wet lantern-lit cobblestones.",
     palette: ["#8b5cf6", "#ec4899", "#0e0817"],
     pieces: [
       { slot: "Outerwear", item: "Oversized Wool Blazer", brand: "Kuro Studio" },
@@ -90,7 +92,8 @@ export const looks: readonly LookbookItem[] = [
     client: "Driftwood Resort",
     photographer: "Elena Conti",
     year: 2025,
-    notes: "Breathable coastal monochrome with subtle gold hardware reflecting early-morning Mediterranean light.",
+    notes:
+      "Breathable coastal monochrome with subtle gold hardware reflecting early-morning Mediterranean light.",
     palette: ["#38bdf8", "#fde68a", "#0c1b2e"],
     pieces: [
       { slot: "Dress", item: "Open-Back Linen Column", brand: "Driftwood Co." },

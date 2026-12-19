@@ -49,7 +49,8 @@ export const contactFaqs = [
   {
     id: "reply",
     question: "How fast will you reply?",
-    answer: "Within 48 hours on weekdays. If I'm off-grid on a shoot, my team (hello@) will keep things moving.",
+    answer:
+      "Within 48 hours on weekdays. If I'm off-grid on a shoot, my team (hello@) will keep things moving.",
   },
   {
     id: "budget",
@@ -59,7 +60,8 @@ export const contactFaqs = [
   {
     id: "press",
     question: "Where can press find assets?",
-    answer: "The Collab page has a media kit with bio, stats and approved imagery. Email for high-resolution files.",
+    answer:
+      "The Collab page has a media kit with bio, stats and approved imagery. Email for high-resolution files.",
   },
   {
     id: "travel",

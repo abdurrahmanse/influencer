@@ -94,7 +94,9 @@ export function FeaturedFilms() {
                       <Eye className="size-3.5" /> {formatCompact(active.views)} views
                     </span>
                   </div>
-                  <h3 className="font-display text-3xl leading-tight font-medium sm:text-5xl">{active.title}</h3>
+                  <h3 className="font-display text-3xl leading-tight font-medium sm:text-5xl">
+                    {active.title}
+                  </h3>
                   <p className="line-clamp-2 text-sm text-white/75 sm:text-base">{active.description}</p>
                 </div>
 

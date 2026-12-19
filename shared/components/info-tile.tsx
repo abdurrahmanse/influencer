@@ -33,7 +33,9 @@ export function InfoTile({
         <Icon className="size-5" />
       </span>
       <span className="min-w-0">
-        <span className="block text-xs font-bold tracking-widest text-muted-foreground uppercase">{label}</span>
+        <span className="block text-xs font-bold tracking-widest text-muted-foreground uppercase">
+          {label}
+        </span>
         <span className="block truncate font-semibold">{value}</span>
       </span>
     </>
@@ -41,7 +43,10 @@ export function InfoTile({
 
   if (bare) {
     return href ? (
-      <a href={href} className={cn("flex items-center gap-4 transition-colors hover:text-primary", className)}>
+      <a
+        href={href}
+        className={cn("flex items-center gap-4 transition-colors hover:text-primary", className)}
+      >
         {inner}
       </a>
     ) : (

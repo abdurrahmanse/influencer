@@ -59,7 +59,9 @@ export function SavedDrawer() {
             <Bookmark /> Saved
           </Badge>
           <SheetTitle>Your Curated Board</SheetTitle>
-          <SheetDescription>Films, field notes and editorial looks you bookmarked for later.</SheetDescription>
+          <SheetDescription>
+            Films, field notes and editorial looks you bookmarked for later.
+          </SheetDescription>
         </SheetHeader>
 
         <div className="px-6 pt-4">
@@ -99,7 +101,9 @@ export function SavedDrawer() {
           {tab === "stories" && (
             <div className="space-y-3">
               {savedPosts.length === 0 ? (
-                <p className="py-12 text-center text-sm text-muted-foreground">No journal stories saved yet.</p>
+                <p className="py-12 text-center text-sm text-muted-foreground">
+                  No journal stories saved yet.
+                </p>
               ) : (
                 savedPosts.map((p) => (
                   <SavedItemRow

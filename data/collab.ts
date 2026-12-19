@@ -6,7 +6,8 @@ export const collabPage = {
   hero: {
     eyebrow: "Collaborate",
     title: "Reach people who actually watch to the end.",
-    description: "Five million followers, an average 62% watch-through rate and an audience that books the trip.",
+    description:
+      "Five million followers, an average 62% watch-through rate and an audience that books the trip.",
     image: "/images/hero-editorial.jpg",
     metaTag: "MEDIA KIT · 2026 / 2027",
     stats: [
@@ -54,10 +55,25 @@ export const topCountries = [
 ] as const;
 
 export const campaignKpis = [
-  { label: "Average Watch-Through Rate", value: 62, display: "62%", note: "Long-form 15–25 min YouTube episodes" },
+  {
+    label: "Average Watch-Through Rate",
+    value: 62,
+    display: "62%",
+    note: "Long-form 15–25 min YouTube episodes",
+  },
   { label: "Returning Viewers", value: 74, display: "74%", note: "Repeat monthly community watch ratio" },
-  { label: "Sponsored Brand Recall Lift", value: 41, display: "+41%", note: "Measured across 2025–2026 travel campaigns" },
-  { label: "Average Engagement Rate", value: 84, display: "8.4%", note: "Likes, saves & comments per 100 views" },
+  {
+    label: "Sponsored Brand Recall Lift",
+    value: 41,
+    display: "+41%",
+    note: "Measured across 2025–2026 travel campaigns",
+  },
+  {
+    label: "Average Engagement Rate",
+    value: 84,
+    display: "8.4%",
+    note: "Likes, saves & comments per 100 views",
+  },
 ] as const;
 
 export const mediaKitContent = {
@@ -78,7 +94,12 @@ export const packages = [
     name: "Spark",
     price: "From $3,500",
     blurb: "A focused integration inside an existing film.",
-    features: ["60–90s dedicated segment", "Link in description + pinned comment", "1 Instagram story set", "Usage rights: 30 days"],
+    features: [
+      "60–90s dedicated segment",
+      "Link in description + pinned comment",
+      "1 Instagram story set",
+      "Usage rights: 30 days",
+    ],
     highlighted: false,
   },
   {
@@ -86,7 +107,13 @@ export const packages = [
     name: "Journey",
     price: "From $12,000",
     blurb: "A full dedicated film with cross-platform rollout.",
-    features: ["8–15 min dedicated film", "3 short-form cuts", "Blog feature + newsletter slot", "Usage rights: 6 months", "Performance report"],
+    features: [
+      "8–15 min dedicated film",
+      "3 short-form cuts",
+      "Blog feature + newsletter slot",
+      "Usage rights: 6 months",
+      "Performance report",
+    ],
     highlighted: true,
   },
   {
@@ -94,7 +121,13 @@ export const packages = [
     name: "Expedition",
     price: "Custom",
     blurb: "An on-location campaign series for destinations & flagships.",
-    features: ["Multi-episode series", "On-location production crew", "Dedicated landing page content", "Usage rights: 12 months", "Quarterly strategy support"],
+    features: [
+      "Multi-episode series",
+      "On-location production crew",
+      "Dedicated landing page content",
+      "Usage rights: 12 months",
+      "Quarterly strategy support",
+    ],
     highlighted: false,
   },
 ] as const;
@@ -110,17 +143,20 @@ export const collabFaqs = [
   {
     id: "disclosure",
     question: "Do you disclose sponsored content?",
-    answer: "Always. Every partnership is clearly labelled in line with platform rules and local regulations.",
+    answer:
+      "Always. Every partnership is clearly labelled in line with platform rules and local regulations.",
   },
   {
     id: "approval",
     question: "Can we approve the script?",
-    answer: "You approve the brief and the rough cut for factual accuracy. Creative direction stays with me, that's why audiences trust it.",
+    answer:
+      "You approve the brief and the rough cut for factual accuracy. Creative direction stays with me, that's why audiences trust it.",
   },
   {
     id: "exclusive",
     question: "Do you take competing brands?",
-    answer: "Not in the same category within 90 days of a campaign. Exclusivity windows can be extended on request.",
+    answer:
+      "Not in the same category within 90 days of a campaign. Exclusivity windows can be extended on request.",
   },
   {
     id: "payment",

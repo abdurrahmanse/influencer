@@ -9,7 +9,9 @@ export function PostCard({ post, featured }: { post: Post; featured?: boolean })
   return (
     <Link href={`/blog/${post.slug}`} data-cursor="view" className="group block">
       <article className={featured ? "grid gap-8 md:grid-cols-2 md:items-center" : ""}>
-        <div className={`glass relative overflow-hidden rounded-3xl ${featured ? "aspect-[4/3]" : "aspect-[16/11]"}`}>
+        <div
+          className={`glass relative overflow-hidden rounded-3xl ${featured ? "aspect-[4/3]" : "aspect-[16/11]"}`}
+        >
           <ArtImage
             src={post.image}
             seed={post.art.seed}
@@ -35,7 +37,8 @@ export function PostCard({ post, featured }: { post: Post; featured?: boolean })
           </h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">{post.excerpt}</p>
           <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-primary">
-            Read story <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            Read story{" "}
+            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           </span>
         </div>
       </article>

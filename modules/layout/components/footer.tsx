@@ -15,7 +15,8 @@ export function Footer() {
         <div className="grid gap-14 lg:grid-cols-[1.3fr_1fr_1fr]">
           <div>
             <p className="font-display text-4xl leading-tight font-medium sm:text-5xl">
-              {footerContent.heading} <span className="text-gradient-animated italic">{footerContent.highlight}</span>
+              {footerContent.heading}{" "}
+              <span className="text-gradient-animated italic">{footerContent.highlight}</span>
             </p>
             <p className="mt-4 max-w-md text-muted-foreground">{footerContent.description}</p>
             <NewsletterForm className="mt-8 max-w-md" />

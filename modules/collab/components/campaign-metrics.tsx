@@ -7,7 +7,9 @@ export function CampaignMetrics() {
     <Card className="mt-5">
       <CardHeader>
         <CardTitle>Campaign Performance Benchmarks</CardTitle>
-        <CardDescription>Verified creator averages across sponsored films and editorial integrations</CardDescription>
+        <CardDescription>
+          Verified creator averages across sponsored films and editorial integrations
+        </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-6 pb-8 md:grid-cols-2">
         {campaignKpis.map((item) => (

@@ -15,7 +15,13 @@ export function AboutBio() {
         <Reveal variant="scale">
           <TiltCard max={6}>
             <div className="glass relative aspect-[4/5] overflow-hidden rounded-[2rem]">
-              <ArtImage src={bio.portraitImage} seed={bio.portraitSeed} variant="portrait" alt={bio.portraitAlt} priority />
+              <ArtImage
+                src={bio.portraitImage}
+                seed={bio.portraitSeed}
+                variant="portrait"
+                alt={bio.portraitAlt}
+                priority
+              />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-white">
                 <p className="font-display text-2xl">{site.name}</p>
                 <p className="text-sm text-white/70">{site.location}</p>

@@ -26,7 +26,9 @@ export function MasonryGallery() {
     category === "All" ? galleryItems : galleryItems.filter((item) => item.category === category);
 
   const slides = filtered.map((item) => ({
-    src: item.image ?? artDataUri({ seed: item.seed, variant: item.variant, width: item.width, height: item.height }),
+    src:
+      item.image ??
+      artDataUri({ seed: item.seed, variant: item.variant, width: item.width, height: item.height }),
     width: item.width,
     height: item.height,
     alt: item.caption,

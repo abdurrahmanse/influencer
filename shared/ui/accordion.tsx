@@ -13,7 +13,10 @@ function AccordionItem({ className, ...props }: React.ComponentProps<typeof Acco
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("glass overflow-hidden rounded-2xl transition-colors data-[state=open]:border-primary/50", className)}
+      className={cn(
+        "glass overflow-hidden rounded-2xl transition-colors data-[state=open]:border-primary/50",
+        className,
+      )}
       {...props}
     />
   );

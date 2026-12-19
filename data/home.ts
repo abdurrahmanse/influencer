@@ -130,7 +130,8 @@ export const homeSections = {
   lookbookPreview: {
     eyebrow: "Fashion & Modeling",
     title: "Editorial silhouettes on location",
-    description: "Six seasons of travel-inspired styling, campaign photography and curated wardrobe capsules.",
+    description:
+      "Six seasons of travel-inspired styling, campaign photography and curated wardrobe capsules.",
     ctaLabel: "Explore lookbook",
     ctaHref: "/lookbook",
   },

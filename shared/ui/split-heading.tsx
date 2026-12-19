@@ -55,10 +55,7 @@ export function SplitHeading({
         delay,
         ease: "expo.out",
         stagger: by === "chars" ? 0.02 : 0.06,
-        scrollTrigger:
-          trigger === "scroll"
-            ? { trigger: el, start: "top 88%", once: true }
-            : undefined,
+        scrollTrigger: trigger === "scroll" ? { trigger: el, start: "top 88%", once: true } : undefined,
       });
 
       return () => split.revert();

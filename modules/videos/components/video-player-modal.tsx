@@ -54,7 +54,11 @@ export function VideoPlayerModal({ video, open, saved, onToggleSave }: VideoPlay
           className="absolute inset-0 grid place-items-center"
         >
           <span className="grid size-20 place-items-center rounded-full bg-primary text-primary-foreground shadow-2xl transition-transform hover:scale-110">
-            {playing ? <Pause className="size-8 fill-current" /> : <Play className="ml-1 size-8 fill-current" />}
+            {playing ? (
+              <Pause className="size-8 fill-current" />
+            ) : (
+              <Play className="ml-1 size-8 fill-current" />
+            )}
           </span>
         </button>
 
@@ -108,7 +112,13 @@ export function VideoPlayerModal({ video, open, saved, onToggleSave }: VideoPlay
               Watch on {video.platform === "youtube" ? "YouTube" : "Facebook"} <ExternalLink />
             </a>
           </Button>
-          <BookmarkButton saved={saved} onToggle={onToggleSave} itemLabel={video.title} itemType="film" size="default" />
+          <BookmarkButton
+            saved={saved}
+            onToggle={onToggleSave}
+            itemLabel={video.title}
+            itemType="film"
+            size="default"
+          />
           <CopyButton
             variant="ghost"
             text={() => `${window.location.origin}/videos#${video.slug}`}

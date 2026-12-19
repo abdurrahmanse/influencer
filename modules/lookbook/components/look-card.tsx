@@ -49,7 +49,11 @@ export function LookCard({ look, saved, onToggleSave, onSelect }: LookCardProps)
             className="absolute top-5 right-5 size-10"
           />
 
-          <button type="button" onClick={onSelect} className="absolute inset-x-0 bottom-0 p-6 text-left text-white">
+          <button
+            type="button"
+            onClick={onSelect}
+            className="absolute inset-x-0 bottom-0 p-6 text-left text-white"
+          >
             <p className="flex items-center gap-1.5 text-xs font-bold tracking-widest text-white/75 uppercase">
               <MapPin className="size-3.5" /> {look.location}
             </p>
@@ -58,7 +62,11 @@ export function LookCard({ look, saved, onToggleSave, onSelect }: LookCardProps)
             <div className="mt-4 flex items-center justify-between">
               <span className="flex -space-x-1.5">
                 {look.palette.map((c) => (
-                  <span key={c} className="size-4 rounded-full ring-2 ring-black/40" style={{ background: c }} />
+                  <span
+                    key={c}
+                    className="size-4 rounded-full ring-2 ring-black/40"
+                    style={{ background: c }}
+                  />
                 ))}
               </span>
               <span className="text-xs font-bold tracking-widest text-brand-2 uppercase">

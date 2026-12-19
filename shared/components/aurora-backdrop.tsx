@@ -15,7 +15,9 @@ type AuroraBackdropProps = {
 export function AuroraBackdrop({ opacity = "medium", fadeBottom = false, className }: AuroraBackdropProps) {
   return (
     <>
-      <div className={cn("bg-aurora pointer-events-none absolute inset-0", opacityClasses[opacity], className)} />
+      <div
+        className={cn("bg-aurora pointer-events-none absolute inset-0", opacityClasses[opacity], className)}
+      />
       {fadeBottom && (
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_58%,var(--background))]" />
       )}

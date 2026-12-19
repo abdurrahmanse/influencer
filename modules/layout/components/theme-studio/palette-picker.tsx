@@ -13,7 +13,7 @@ export function PalettePicker() {
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <p className="text-[11px] font-bold tracking-[0.22em] text-subtle uppercase">Color Palette</p>
+        <p className="text-[11px] font-semibold tracking-[0.22em] text-subtle uppercase">Color Palette</p>
         <span className="text-xs font-semibold text-primary">{activePalette.label}</span>
       </div>
       <div className="grid grid-cols-2 gap-2.5">

@@ -34,7 +34,7 @@ export function CtaBanner() {
               <Badge variant="glass" className="mb-6 text-white">
                 {section.eyebrow}
               </Badge>
-              <h2 className="font-display text-5xl leading-[1.02] font-medium tracking-tight text-balance sm:text-7xl">
+              <h2 className="font-display text-5xl leading-[1.02] font-bold tracking-tight text-balance sm:text-7xl">
                 {section.titlePrefix}{" "}
                 <span className="text-gradient-animated italic">{section.titleHighlight}</span>
               </h2>

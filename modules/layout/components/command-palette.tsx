@@ -16,7 +16,6 @@ import {
   Play,
   Send,
   Sparkles,
-  Type,
   User,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -30,7 +29,7 @@ import { destinations } from "@/data/travel";
 import { videos } from "@/data/videos";
 import { useUiStore } from "@/shared/store/ui-store";
 import { useColorTheme } from "@/shared/theme/color-theme-store";
-import { colorThemes, fontPairings, surfaceStyles } from "@/shared/theme/themes";
+import { colorThemes, surfaceStyles } from "@/shared/theme/themes";
 import {
   CommandDialog,
   CommandEmpty,
@@ -59,7 +58,7 @@ const navIcons = {
 export function CommandPalette() {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
-  const { setColorTheme, setFontPairing, setSurfaceStyle } = useColorTheme();
+  const { setColorTheme, setSurfaceStyle } = useColorTheme();
   const { commandOpen, setCommandOpen, toggleCommand } = useUiStore();
 
   useEventListener("keydown", (e) => {
@@ -198,19 +197,6 @@ export function CommandPalette() {
                   />
                 ))}
               </span>
-            </CommandItem>
-          ))}
-          {fontPairings.map((f) => (
-            <CommandItem
-              key={f.id}
-              value={`font typography ${f.label} ${f.description}`}
-              onSelect={() => {
-                setFontPairing(f.id);
-                setCommandOpen(false);
-              }}
-            >
-              <Type />
-              {f.label} typography ({f.description})
             </CommandItem>
           ))}
           {surfaceStyles.map((s) => (

@@ -33,7 +33,7 @@ export function InfoTile({
         <Icon className="size-5" />
       </span>
       <span className="min-w-0">
-        <span className="block text-xs font-bold tracking-widest text-muted-foreground uppercase">
+        <span className="block text-xs font-semibold tracking-widest text-muted-foreground uppercase">
           {label}
         </span>
         <span className="block truncate font-semibold">{value}</span>

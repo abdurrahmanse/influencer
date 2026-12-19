@@ -94,13 +94,13 @@ export function FeaturedFilms() {
                       <Eye className="size-3.5" /> {formatCompact(active.views)} views
                     </span>
                   </div>
-                  <h3 className="font-display text-3xl leading-tight font-medium sm:text-5xl">
+                  <h3 className="font-display text-3xl leading-tight font-bold sm:text-5xl">
                     {active.title}
                   </h3>
                   <p className="line-clamp-2 text-sm text-white/75 sm:text-base">{active.description}</p>
                 </div>
 
-                <span className="inline-flex shrink-0 items-center gap-3 self-start rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-2xl transition-transform group-hover:scale-105 sm:self-end">
+                <span className="inline-flex shrink-0 items-center gap-3 self-start rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-2xl transition-transform group-hover:scale-105 sm:self-end">
                   <Play className="size-4 fill-current" /> Watch Premiere
                 </span>
               </div>
@@ -141,10 +141,10 @@ export function FeaturedFilms() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">
+                    <p className="text-[10px] font-semibold tracking-[0.2em] text-primary uppercase">
                       0{i + 1} · {video.category}
                     </p>
-                    <p className="mt-0.5 truncate font-display text-base font-medium">{video.title}</p>
+                    <p className="mt-0.5 truncate font-display text-base font-bold">{video.title}</p>
                     <p className="mt-0.5 text-xs text-muted-foreground">
                       {formatCompact(video.views)} · {formatDate(video.date, "MMM yyyy")}
                     </p>

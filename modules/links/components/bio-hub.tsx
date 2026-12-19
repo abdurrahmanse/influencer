@@ -35,7 +35,7 @@ export function BioHub() {
                 <Play className="fill-current" /> {linksPage.newReleaseBadge}
               </Badge>
               <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                <p className="font-display text-xl font-medium">{latest.title}</p>
+                <p className="font-display text-xl font-bold">{latest.title}</p>
                 <p className="text-xs text-white/75">
                   {formatCompact(latest.views)} views · {latest.duration}
                 </p>
@@ -51,7 +51,7 @@ export function BioHub() {
         </div>
 
         <Card variant="strong" className="mt-8 gap-4 p-6 text-center">
-          <h2 className="font-display text-2xl font-medium">{linksPage.newsletterTitle}</h2>
+          <h2 className="font-display text-2xl font-bold">{linksPage.newsletterTitle}</h2>
           <p className="text-sm text-muted-foreground">{linksPage.newsletterDescription}</p>
           <NewsletterForm />
         </Card>

@@ -33,10 +33,10 @@ export function PackWeightBanner({
     <Card variant="strong" className="gap-6 p-6 sm:p-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-1">
-          <p className="flex items-center gap-2 text-xs font-bold tracking-[0.22em] text-primary uppercase">
+          <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.22em] text-primary uppercase">
             <Weight className="size-4" /> {gearPage.bannerEyebrow}
           </p>
-          <h2 className="font-display text-2xl font-medium sm:text-3xl">
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">
             Core essentials weigh{" "}
             <span className="text-gradient">{(essentialGrams / 1000).toFixed(2)} kg</span> of{" "}
             {(TARGET_CARRYON_GRAMS / 1000).toFixed(1)} kg limit

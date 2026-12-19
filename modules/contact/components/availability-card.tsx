@@ -11,7 +11,7 @@ export function AvailabilityCard() {
   return (
     <Card className="gap-4 p-6">
       <div className="flex items-center justify-between gap-2">
-        <p className="flex items-center gap-2 text-xs font-bold tracking-widest text-muted-foreground uppercase">
+        <p className="flex items-center gap-2 text-xs font-semibold tracking-widest text-muted-foreground uppercase">
           <CalendarClock className="size-4 text-primary" /> {contactPage.calendarHeading}
         </p>
         <CopyButton

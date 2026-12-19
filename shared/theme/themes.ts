@@ -1,5 +1,4 @@
 export const COLOR_THEME_KEY = "aria-color-theme";
-export const FONT_THEME_KEY = "aria-font-pairing";
 export const SURFACE_THEME_KEY = "aria-surface-style";
 export const RADIUS_THEME_KEY = "aria-radius-scale";
 export const GRAIN_KEY = "aria-film-grain";
@@ -38,34 +37,7 @@ export const DEFAULT_COLOR_THEME: ColorThemeId = "aurora";
 export const isColorTheme = (value: unknown): value is ColorThemeId =>
   colorThemes.some((t) => t.id === value);
 
-export const fontPairings = [
-  {
-    id: "editorial",
-    label: "Editorial",
-    description: "Fraunces + Manrope",
-    displayFamily: '"Fraunces Variable", "Iowan Old Style", Georgia, serif',
-    sansFamily: '"Manrope Variable", ui-sans-serif, system-ui, sans-serif',
-  },
-  {
-    id: "runway",
-    label: "Runway",
-    description: "Playfair + Plus Jakarta",
-    displayFamily: '"Playfair Display Variable", Georgia, serif',
-    sansFamily: '"Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif',
-  },
-  {
-    id: "modernist",
-    label: "Modernist",
-    description: "Syne + DM Sans",
-    displayFamily: '"Syne Variable", ui-sans-serif, sans-serif',
-    sansFamily: '"DM Sans Variable", ui-sans-serif, system-ui, sans-serif',
-  },
-] as const;
-
-export type FontPairingId = (typeof fontPairings)[number]["id"];
-export const DEFAULT_FONT_PAIRING: FontPairingId = "editorial";
-export const isFontPairing = (value: unknown): value is FontPairingId =>
-  fontPairings.some((f) => f.id === value);
+export const FONT_FAMILY = '"Rajdhani", ui-sans-serif, system-ui, sans-serif';
 
 export const surfaceStyles = [
   { id: "glass", label: "Aurora Glass", description: "Translucent blur & depth" },

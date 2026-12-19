@@ -10,7 +10,7 @@ export function KeywordMarquee() {
           {marqueeWords.map((word) => (
             <span
               key={word}
-              className="mx-8 flex items-center gap-8 font-display text-4xl font-medium tracking-tight italic sm:text-5xl"
+              className="mx-8 flex items-center gap-8 font-display text-4xl font-semibold tracking-tight italic sm:text-5xl"
             >
               <span className="text-gradient">{word}</span>
               <Sparkles className="size-6 text-primary" />
@@ -24,7 +24,7 @@ export function KeywordMarquee() {
           {[...marqueeWords].reverse().map((word) => (
             <span
               key={`outline-${word}`}
-              className="mx-8 font-display text-3xl font-medium tracking-tight text-transparent uppercase select-none [-webkit-text-stroke:1px_var(--foreground)] sm:text-4xl"
+              className="mx-8 font-display text-3xl font-semibold tracking-tight text-transparent uppercase select-none [-webkit-text-stroke:1px_var(--foreground)] sm:text-4xl"
             >
               {word}
             </span>

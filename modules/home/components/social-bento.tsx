@@ -79,8 +79,8 @@ export function SocialBento() {
                     <h3
                       className={
                         i === 0
-                          ? "font-display text-3xl leading-tight font-medium sm:text-4xl"
-                          : "font-display text-xl leading-snug font-medium"
+                          ? "font-display text-3xl leading-tight font-bold sm:text-4xl"
+                          : "font-display text-xl leading-snug font-bold"
                       }
                     >
                       {item.title}

@@ -54,10 +54,10 @@ export function LookCard({ look, saved, onToggleSave, onSelect }: LookCardProps)
             onClick={onSelect}
             className="absolute inset-x-0 bottom-0 p-6 text-left text-white"
           >
-            <p className="flex items-center gap-1.5 text-xs font-bold tracking-widest text-white/75 uppercase">
+            <p className="flex items-center gap-1.5 text-xs font-semibold tracking-widest text-white/75 uppercase">
               <MapPin className="size-3.5" /> {look.location}
             </p>
-            <h3 className="mt-1 font-display text-3xl font-medium">{look.title}</h3>
+            <h3 className="mt-1 font-display text-3xl font-bold">{look.title}</h3>
             <p className="mt-2 line-clamp-2 text-sm text-white/75">{look.notes}</p>
             <div className="mt-4 flex items-center justify-between">
               <span className="flex -space-x-1.5">
@@ -69,7 +69,7 @@ export function LookCard({ look, saved, onToggleSave, onSelect }: LookCardProps)
                   />
                 ))}
               </span>
-              <span className="text-xs font-bold tracking-widest text-brand-2 uppercase">
+              <span className="text-xs font-semibold tracking-widest text-brand-2 uppercase">
                 {look.pieces.length} pieces →
               </span>
             </div>

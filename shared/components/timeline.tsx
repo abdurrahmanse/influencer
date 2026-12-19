@@ -35,13 +35,13 @@ export function Timeline({ items, variant = "compact", className }: TimelineProp
           />
           {variant === "featured" ? (
             <>
-              <p className="text-gradient font-display text-5xl font-medium">{item.eyebrow}</p>
+              <p className="text-gradient font-display text-5xl font-semibold">{item.eyebrow}</p>
               <h3 className="mt-2 text-xl font-semibold">{item.title}</h3>
             </>
           ) : (
             <>
-              <p className="text-xs font-bold tracking-[0.22em] text-primary uppercase">{item.eyebrow}</p>
-              <h3 className="mt-1 font-display text-2xl font-medium">{item.title}</h3>
+              <p className="text-xs font-semibold tracking-[0.22em] text-primary uppercase">{item.eyebrow}</p>
+              <h3 className="mt-1 font-display text-2xl font-bold">{item.title}</h3>
             </>
           )}
           <p className="mt-2 leading-relaxed text-muted-foreground">{item.description}</p>

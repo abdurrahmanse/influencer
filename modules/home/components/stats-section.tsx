@@ -25,10 +25,10 @@ export function StatsSection() {
                   <Badge variant="default" className="mb-4">
                     Verified Reach
                   </Badge>
-                  <p className="text-xs font-bold tracking-[0.22em] text-muted-foreground uppercase">
+                  <p className="text-xs font-semibold tracking-[0.22em] text-muted-foreground uppercase">
                     {leadStat.label}
                   </p>
-                  <p className="text-gradient mt-2 font-display text-6xl font-medium tracking-tighter sm:text-7xl">
+                  <p className="text-gradient mt-2 font-display text-6xl font-semibold tracking-tighter sm:text-7xl">
                     <Counter
                       value={leadStat.value}
                       suffix={leadStat.suffix}
@@ -51,7 +51,7 @@ export function StatsSection() {
                         style={{ width: `${Math.round((s.followers / maxFollowers) * 100)}%` }}
                       />
                     </div>
-                    <span className="text-right font-bold">{formatCompact(s.followers)}</span>
+                    <span className="text-right font-semibold">{formatCompact(s.followers)}</span>
                   </div>
                 ))}
               </div>
@@ -65,14 +65,14 @@ export function StatsSection() {
                 <Reveal key={stat.label} delay={(i + 1) * 0.08} variant="scale">
                   <SpotlightCard className="flex h-full flex-col justify-between gap-10 p-7">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-bold tracking-[0.2em] text-muted-foreground uppercase">
+                      <p className="text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase">
                         {stat.label}
                       </p>
                       <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-primary">
                         <Icon className="size-4" />
                       </span>
                     </div>
-                    <p className="text-gradient font-display text-5xl font-medium tracking-tighter sm:text-6xl">
+                    <p className="text-gradient font-display text-5xl font-semibold tracking-tighter sm:text-6xl">
                       <Counter
                         value={stat.value}
                         suffix={stat.suffix}

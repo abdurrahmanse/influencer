@@ -81,7 +81,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             as="h1"
             trigger="mount"
             text={post.title}
-            className="font-display text-[clamp(2.6rem,6vw,5rem)] leading-[1.02] font-medium tracking-tighter text-balance"
+            className="font-display text-[clamp(2.6rem,6vw,5rem)] leading-[1.02] font-bold tracking-tighter text-balance"
           />
           <p className="mt-6 text-xl leading-relaxed text-muted-foreground">{post.excerpt}</p>
           <p className="mt-6 text-sm text-muted-foreground">
@@ -116,7 +116,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           className="mb-12"
         />
         <Card variant="strong" className="gap-4 p-8">
-          <h2 className="font-display text-3xl font-medium">{blogPage.article.newsletterHeading}</h2>
+          <h2 className="font-display text-3xl font-bold">{blogPage.article.newsletterHeading}</h2>
           <p className="text-muted-foreground">{blogPage.article.newsletterDescription}</p>
           <NewsletterForm />
         </Card>
@@ -124,7 +124,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
       <Section className="pt-0">
         <Container>
-          <h2 className="mb-10 font-display text-4xl font-medium tracking-tight">
+          <h2 className="mb-10 font-display text-4xl font-bold tracking-tight">
             {blogPage.article.relatedHeading}
           </h2>
           <div className="grid gap-10 md:grid-cols-2">

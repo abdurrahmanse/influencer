@@ -19,7 +19,7 @@ export function InquiryReceipt({ receipt, onReset }: { receipt: InquiryReceiptDa
     <div className="space-y-6">
       <Alert variant="success" className="p-6">
         <CheckCircle2 />
-        <AlertTitle className="font-display text-2xl font-medium">
+        <AlertTitle className="font-display text-2xl font-bold">
           Inquiry received — {receipt.refId}
         </AlertTitle>
         <AlertDescription className="mt-2 space-y-3 text-base">

@@ -15,7 +15,7 @@ export function ModeSelector() {
 
   return (
     <div>
-      <p className="mb-3 text-[11px] font-bold tracking-[0.22em] text-subtle uppercase">Appearance</p>
+      <p className="mb-3 text-[11px] font-semibold tracking-[0.22em] text-subtle uppercase">Appearance</p>
       <div className="grid grid-cols-3 gap-2">
         {modes.map((m) => {
           const Icon = modeIcons[m.id];

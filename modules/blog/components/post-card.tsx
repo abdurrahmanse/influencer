@@ -29,7 +29,7 @@ export function PostCard({ post, featured }: { post: Post; featured?: boolean })
             </span>
           </div>
           <h3
-            className={`font-display leading-tight font-medium text-balance transition-colors group-hover:text-primary ${
+            className={`font-display leading-tight font-bold text-balance transition-colors group-hover:text-primary ${
               featured ? "text-4xl sm:text-5xl" : "text-2xl"
             }`}
           >

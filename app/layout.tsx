@@ -1,12 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/fraunces";
-import "@fontsource-variable/fraunces/wght-italic.css";
-import "@fontsource-variable/manrope";
-import "@fontsource-variable/playfair-display";
-import "@fontsource-variable/playfair-display/wght-italic.css";
-import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/syne";
-import "@fontsource-variable/dm-sans";
+import "@fontsource/rajdhani/600.css";
+import "@fontsource/rajdhani/700.css";
 import "./globals.css";
 import { CommandPalette } from "@/modules/layout/components/command-palette";
 import { Footer } from "@/modules/layout/components/footer";

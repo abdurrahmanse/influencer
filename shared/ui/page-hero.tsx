@@ -30,7 +30,7 @@ function HeroStatsRow({ stats }: { stats?: readonly HeroStat[] }) {
     <div className="mt-8 flex flex-wrap gap-3">
       {stats.map((s) => (
         <div key={s.label} className="glass rounded-2xl px-4 py-2.5">
-          <p className="font-display text-xl font-medium text-primary">{s.value}</p>
+          <p className="font-display text-xl font-semibold text-primary">{s.value}</p>
           <p className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
             {s.label}
           </p>
@@ -79,7 +79,7 @@ export function PageHero({
             as="h1"
             trigger="mount"
             text={title}
-            className="max-w-5xl font-display text-[clamp(2.8rem,7vw,6.2rem)] leading-[0.96] font-medium tracking-tighter text-balance"
+            className="max-w-5xl font-display text-[clamp(2.8rem,7vw,6.2rem)] leading-[0.96] font-bold tracking-tighter text-balance"
           />
 
           <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -107,7 +107,7 @@ export function PageHero({
       <section className="relative overflow-hidden pt-36 pb-14 sm:pt-44">
         <AuroraBackdrop opacity="subtle" fadeBottom />
         <Container className="relative">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-y py-3 text-xs font-bold tracking-[0.26em] uppercase">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-y py-3 text-xs font-semibold tracking-[0.26em] uppercase">
             <span className="text-primary">{eyebrow}</span>
             <span className="text-muted-foreground">{metaTag ?? "EDITORIAL DISPATCH"}</span>
           </div>
@@ -117,7 +117,7 @@ export function PageHero({
               as="h1"
               trigger="mount"
               text={title}
-              className="font-display text-[clamp(2.8rem,7.2vw,6.4rem)] leading-[0.95] font-medium tracking-tighter text-balance"
+              className="font-display text-[clamp(2.8rem,7.2vw,6.4rem)] leading-[0.95] font-bold tracking-tighter text-balance"
             />
             <div className="space-y-5">
               {description && (
@@ -164,7 +164,7 @@ export function PageHero({
               as="h1"
               trigger="mount"
               text={title}
-              className="font-display text-[clamp(2.6rem,6.5vw,5.6rem)] leading-[0.98] font-medium tracking-tighter text-balance"
+              className="font-display text-[clamp(2.6rem,6.5vw,5.6rem)] leading-[0.98] font-bold tracking-tighter text-balance"
             />
             {description && (
               <Reveal delay={0.45}>
@@ -224,7 +224,7 @@ export function PageHero({
             as="h1"
             trigger="mount"
             text={title}
-            className="font-display text-[clamp(2.7rem,6.8vw,5.8rem)] leading-[0.97] font-medium tracking-tighter text-balance"
+            className="font-display text-[clamp(2.7rem,6.8vw,5.8rem)] leading-[0.97] font-bold tracking-tighter text-balance"
           />
           {description && (
             <Reveal delay={0.45}>

@@ -52,7 +52,7 @@ export function VideoCard({ video, className }: { video: Video; className?: stri
               <Badge variant="glass" className="absolute top-4 left-4 text-white">
                 <PlatformIcon /> {video.category}
               </Badge>
-              <span className="absolute right-4 bottom-4 rounded-lg bg-black/70 px-2 py-1 text-xs font-bold text-white">
+              <span className="absolute right-4 bottom-4 rounded-lg bg-black/70 px-2 py-1 text-xs font-semibold text-white">
                 {video.duration}
               </span>
               <span className="absolute inset-0 grid place-items-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -61,7 +61,7 @@ export function VideoCard({ video, className }: { video: Video; className?: stri
                 </span>
               </span>
             </div>
-            <h3 className="mt-5 font-display text-xl leading-snug font-medium text-balance transition-colors group-hover:text-primary">
+            <h3 className="mt-5 font-display text-xl leading-snug font-bold text-balance transition-colors group-hover:text-primary">
               {video.title}
             </h3>
             <p className="mt-1.5 flex items-center gap-3 text-sm text-muted-foreground">

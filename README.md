@@ -15,7 +15,7 @@ Most creators outgrow basic link-in-bio pages or rigid one-page templates. Brand
 ## Impact & Highlights
 
 - **Editorial Design & Motion**: Magazine-cover hero with Three.js light-field, 5 bespoke sub-page hero layouts (`editorial`, `cinema`, `atlas`, `magazine`, `studio`), custom editorial photography (`public/images/`), GSAP horizontal scroll showcase, and Lenis smooth scrolling.
-- **Live Theme Studio**: Multi-dimensional theme customizer with 6 color palettes, Light/Dark/System modes, 3 self-hosted font pairings, 3 surface systems (Glass, Minimal, Luxe), 3 radius scales, film-grain toggle, zero-FOUC hydration, and one-click CSS export.
+- **Live Theme Studio**: Multi-dimensional theme customizer with 6 color palettes, Light/Dark/System modes, self-hosted Rajdhani typography (`700` titles / `600` text), 3 surface systems (Glass, Minimal, Luxe), 3 radius scales, film-grain toggle, zero-FOUC hydration, and one-click CSS export.
 - **Zero Hardcoded Data**: All copy, stats, films, lookbook credits, itineraries, and articles live inside `data/`, cleanly separated from presentation for effortless updates or CMS integration.
 - **Production Architecture**: Modular Monolith structure (`app/` → `modules/` → `shared/` → `data/`) with shadcn/ui + Radix primitives, route skeleton loaders, `⌘K` command palette, persistent saved bookmarks drawer, and print-ready media kit.
 

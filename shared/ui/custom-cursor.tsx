@@ -74,7 +74,7 @@ export function CustomCursor() {
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.6 }}
-            className="relative text-[11px] font-bold tracking-widest text-black uppercase"
+            className="relative text-[11px] font-semibold tracking-widest text-black uppercase"
           >
             {labels[cursor]}
           </motion.span>

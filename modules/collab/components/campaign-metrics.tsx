@@ -16,7 +16,7 @@ export function CampaignMetrics() {
           <div key={item.label} className="space-y-2.5">
             <div className="flex items-baseline justify-between gap-2">
               <p className="text-sm font-semibold">{item.label}</p>
-              <span className="font-display text-2xl font-medium text-primary">{item.display}</span>
+              <span className="font-display text-2xl font-semibold text-primary">{item.display}</span>
             </div>
             <Progress value={item.value} aria-label={item.label} />
             <p className="text-xs text-muted-foreground">{item.note}</p>

@@ -8,8 +8,8 @@ export function ProcessSteps() {
       {process.map((p, i) => (
         <Reveal as="li" key={p.step} delay={i * 0.1}>
           <Card className="h-full gap-3 p-6">
-            <span className="font-display text-5xl font-medium text-primary/40">{p.step}</span>
-            <h3 className="font-display text-2xl font-medium">{p.title}</h3>
+            <span className="font-display text-5xl font-semibold text-primary/40">{p.step}</span>
+            <h3 className="font-display text-2xl font-bold">{p.title}</h3>
             <p className="text-muted-foreground">{p.text}</p>
           </Card>
         </Reveal>

@@ -15,12 +15,13 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
           padding: "2rem",
           backgroundColor: "#0b0710",
           color: "#fbf6f1",
-          fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          fontFamily: '"Rajdhani", system-ui, -apple-system, BlinkMacSystemFont, sans-serif',
+          fontWeight: 600,
           textAlign: "center",
         }}
       >
         <div style={{ maxWidth: "28rem" }}>
-          <h1 style={{ fontSize: "2.25rem", fontWeight: 500, margin: 0, letterSpacing: "-0.02em" }}>
+          <h1 style={{ fontSize: "2.25rem", fontWeight: 700, margin: 0, letterSpacing: "-0.02em" }}>
             {error.title}
           </h1>
           <p style={{ marginTop: "0.75rem", fontSize: "1rem", color: "#b8b0be", lineHeight: 1.6 }}>

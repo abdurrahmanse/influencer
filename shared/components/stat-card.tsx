@@ -34,11 +34,11 @@ export function StatCard({
       )}
     >
       {size === "lg" && (
-        <p className="text-xs font-bold tracking-[0.22em] text-muted-foreground uppercase">{label}</p>
+        <p className="text-xs font-semibold tracking-[0.22em] text-muted-foreground uppercase">{label}</p>
       )}
       <p
         className={cn(
-          "text-gradient font-display font-medium tracking-tighter",
+          "text-gradient font-display font-semibold tracking-tighter",
           size === "lg" && "text-6xl sm:text-7xl",
           size === "md" && "text-5xl",
           size === "sm" && "text-3xl",

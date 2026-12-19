@@ -44,13 +44,13 @@ export function DestinationCard({ destination, index, total, active, className }
         </div>
 
         <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-          <p className="mb-1 text-[10px] font-bold tracking-[0.24em] text-brand-2 uppercase">
+          <p className="mb-1 text-[10px] font-semibold tracking-[0.24em] text-brand-2 uppercase">
             {index !== undefined && total !== undefined
               ? `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")} · `
               : ""}
             {destination.coordinates}
           </p>
-          <h3 className="font-display text-3xl leading-tight font-medium">{destination.name}</h3>
+          <h3 className="font-display text-3xl leading-tight font-bold">{destination.name}</h3>
           <p className="mt-1.5 line-clamp-2 text-sm text-white/80">{destination.tagline}</p>
 
           <div className="mt-3 flex flex-wrap gap-1.5 opacity-0 transition-all duration-500 group-hover:opacity-100">
@@ -64,7 +64,7 @@ export function DestinationCard({ destination, index, total, active, className }
             ))}
           </div>
 
-          <p className="mt-3 flex items-center justify-between gap-2 border-t border-white/15 pt-3 text-[11px] font-bold tracking-widest text-white/75 uppercase">
+          <p className="mt-3 flex items-center justify-between gap-2 border-t border-white/15 pt-3 text-[11px] font-semibold tracking-widest text-white/75 uppercase">
             <span className="flex items-center gap-1.5">
               <Calendar className="size-3.5 text-brand-2" /> {destination.days} days
             </span>

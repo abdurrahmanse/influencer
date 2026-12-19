@@ -32,7 +32,7 @@ export function DestinationHero({ destination }: { destination: Destination }) {
           as="h1"
           trigger="mount"
           text={destination.name}
-          className="font-display text-[clamp(3.5rem,12vw,10rem)] leading-[0.9] font-medium tracking-tighter"
+          className="font-display text-[clamp(3.5rem,12vw,10rem)] leading-[0.9] font-bold tracking-tighter"
         />
         <p className="mt-6 max-w-2xl text-xl text-foreground/80">{destination.tagline}</p>
       </Container>

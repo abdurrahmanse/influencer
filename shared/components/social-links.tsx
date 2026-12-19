@@ -36,7 +36,7 @@ export function SocialLinks({ variant = "pills", showFollowers = true, className
                 <Icon className="size-6" />
               </span>
               <span>
-                <span className="block font-display text-2xl leading-none font-medium">
+                <span className="block font-display text-2xl leading-none font-semibold">
                   {formatCompact(s.followers)}
                 </span>
                 <span className="text-sm text-muted-foreground">{s.label} followers</span>
@@ -103,11 +103,11 @@ export function SocialLinks({ variant = "pills", showFollowers = true, className
           const Icon = socialIcons[s.id];
           return (
             <li key={s.id} className="flex items-center justify-between rounded-xl border px-3 py-2">
-              <span className="flex items-center gap-2 font-medium">
+              <span className="flex items-center gap-2 font-semibold">
                 <Icon className="size-3.5 text-primary" />
                 {s.label}
               </span>
-              <span className="font-bold text-primary">{formatCompact(s.followers)}</span>
+              <span className="font-semibold text-primary">{formatCompact(s.followers)}</span>
             </li>
           );
         })}
@@ -152,7 +152,7 @@ export function SocialLinks({ variant = "pills", showFollowers = true, className
               <span className="grid size-8 place-items-center rounded-full bg-primary/15 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <Icon className="size-4" />
               </span>
-              {showFollowers && <span className="font-bold">{formatCompact(s.followers)}</span>}
+              {showFollowers && <span className="font-semibold">{formatCompact(s.followers)}</span>}
               <span className="hidden text-muted-foreground sm:inline">{s.label}</span>
             </a>
           </li>

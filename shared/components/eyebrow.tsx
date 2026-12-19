@@ -4,7 +4,7 @@ export function Eyebrow({ children, className }: { children: string; className?:
   return (
     <p
       className={cn(
-        "flex items-center gap-3 text-xs font-bold tracking-[0.28em] text-primary uppercase",
+        "flex items-center gap-3 text-xs font-semibold tracking-[0.28em] text-primary uppercase",
         className,
       )}
     >

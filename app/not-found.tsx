@@ -15,7 +15,7 @@ export default function NotFound() {
         <p className="text-gradient font-display text-[clamp(6rem,22vw,16rem)] leading-none font-semibold tracking-tighter">
           {notFound.code}
         </p>
-        <h1 className="mt-4 font-display text-4xl font-medium sm:text-5xl">{notFound.title}</h1>
+        <h1 className="mt-4 font-display text-4xl font-bold sm:text-5xl">{notFound.title}</h1>
         <p className="mx-auto mt-4 max-w-md text-lg text-muted-foreground">{notFound.description}</p>
         <div className="mt-10 flex justify-center gap-4">
           <Button asChild size="lg">

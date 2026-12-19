@@ -74,7 +74,7 @@ export function VideoPlayerModal({ video, open, saved, onToggleSave }: VideoPlay
                     setProgress(ch.progress);
                     setPlaying(true);
                   }}
-                  className="rounded-full bg-white/15 px-2.5 py-1 font-medium backdrop-blur-md transition-colors hover:bg-primary"
+                  className="rounded-full bg-white/15 px-2.5 py-1 font-semibold backdrop-blur-md transition-colors hover:bg-primary"
                 >
                   {ch.label}
                 </button>

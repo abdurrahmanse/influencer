@@ -42,7 +42,7 @@ export function Hero() {
             </span>
             {heroContent.statusBadge}
           </Badge>
-          <p className="hidden font-bold tracking-[0.26em] text-muted-foreground uppercase sm:block">
+          <p className="hidden font-semibold tracking-[0.26em] text-muted-foreground uppercase sm:block">
             {heroContent.mastheadTag} · {site.year}
           </p>
         </motion.div>
@@ -54,7 +54,7 @@ export function Hero() {
               trigger="mount"
               delay={0.25}
               text={heroContent.headline}
-              className="font-display text-[clamp(3.1rem,8vw,7rem)] leading-[0.93] font-medium tracking-tighter text-balance"
+              className="font-display text-[clamp(3.1rem,8vw,7rem)] leading-[0.93] font-bold tracking-tighter text-balance"
             />
 
             <motion.p
@@ -142,10 +142,10 @@ export function Hero() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[10px] font-bold tracking-[0.2em] text-brand-2 uppercase">
+                    <p className="text-[10px] font-semibold tracking-[0.2em] text-brand-2 uppercase">
                       {heroContent.latestFilmChip.eyebrow}
                     </p>
-                    <p className="truncate font-display text-base font-medium">
+                    <p className="truncate font-display text-base font-bold">
                       {heroContent.latestFilmChip.title}
                     </p>
                   </div>

@@ -19,14 +19,13 @@ import {
   SheetTrigger,
 } from "@/shared/ui/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/tooltip";
-import { FontPicker } from "./theme-studio/font-picker";
 import { ModeSelector } from "./theme-studio/mode-selector";
 import { PalettePicker } from "./theme-studio/palette-picker";
 import { SurfacePicker } from "./theme-studio/surface-picker";
 
 /** Multi-dimensional Theme Studio drawer: Mode, Palette, Typography, Surface, Radius & Grain. */
 export function ThemeSwitcher() {
-  const { colorTheme, fontPairing, surfaceStyle, resetTheme, getThemeCssSnippet } = useColorTheme();
+  const { colorTheme, surfaceStyle, resetTheme, getThemeCssSnippet } = useColorTheme();
   const activePalette = colorThemes.find((t) => t.id === colorTheme) ?? colorThemes[0];
 
   return (
@@ -53,9 +52,7 @@ export function ThemeSwitcher() {
             <Sparkles /> Studio
           </Badge>
           <SheetTitle>Theme Customizer</SheetTitle>
-          <SheetDescription>
-            Live-preview color palettes, typography, surface material and geometry.
-          </SheetDescription>
+          <SheetDescription>Live-preview color palettes, surface material and geometry.</SheetDescription>
         </SheetHeader>
 
         <ScrollArea className="flex-1 px-6 py-5">
@@ -63,8 +60,6 @@ export function ThemeSwitcher() {
             <ModeSelector />
             <Separator />
             <PalettePicker />
-            <Separator />
-            <FontPicker />
             <Separator />
             <SurfacePicker />
           </div>
@@ -78,7 +73,7 @@ export function ThemeSwitcher() {
             text={getThemeCssSnippet}
             label="Copy CSS"
             toastTitle="Theme CSS tokens copied!"
-            toastDescription={`${activePalette.label} · ${fontPairing} · ${surfaceStyle}`}
+            toastDescription={`${activePalette.label} · ${surfaceStyle}`}
           />
           <Button
             variant="ghost"

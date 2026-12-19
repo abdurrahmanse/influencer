@@ -24,7 +24,7 @@ export function EmptyState({
         <Icon className="size-6" />
       </span>
       <div className="space-y-1.5 px-6">
-        <h3 className="font-display text-2xl font-medium">{title}</h3>
+        <h3 className="font-display text-2xl font-bold">{title}</h3>
         <p className="max-w-md text-sm text-muted-foreground">{description}</p>
       </div>
       {actionLabel && onAction && (

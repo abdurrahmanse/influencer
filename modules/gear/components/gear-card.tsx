@@ -12,10 +12,12 @@ export function GearCard({ item }: { item: GearItem }) {
             {item.essential ? <Sparkles /> : <Feather />}
             {item.essential ? "Core Essential" : item.category}
           </Badge>
-          <span className="text-xs font-bold tracking-wider text-muted-foreground">{item.weightGrams}g</span>
+          <span className="text-xs font-semibold tracking-wider text-muted-foreground">
+            {item.weightGrams}g
+          </span>
         </div>
         <CardTitle className="text-2xl">{item.name}</CardTitle>
-        <CardDescription className="font-medium text-primary/90">{item.spec}</CardDescription>
+        <CardDescription className="font-semibold text-primary/90">{item.spec}</CardDescription>
       </CardHeader>
       <CardContent className="pb-6">
         <p className="text-sm leading-relaxed text-muted-foreground">{item.why}</p>

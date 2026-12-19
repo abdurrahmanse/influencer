@@ -21,7 +21,7 @@ export function Packages() {
                 {pkg.highlighted && <Badge className="mb-2 w-fit">Most popular</Badge>}
                 <CardTitle className="text-3xl">{pkg.name}</CardTitle>
                 <CardDescription>{pkg.blurb}</CardDescription>
-                <p className="mt-4 font-display text-4xl font-medium text-gradient">{pkg.price}</p>
+                <p className="mt-4 font-display text-4xl font-semibold text-gradient">{pkg.price}</p>
               </CardHeader>
               <CardContent className="flex-1">
                 <ul className="space-y-3">

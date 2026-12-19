@@ -60,7 +60,7 @@ export default async function DestinationPage({ params }: PageProps<"/travel/[sl
       </Container>
       <Section className="pt-0">
         <Container>
-          <h2 className="mb-10 font-display text-4xl font-medium tracking-tight">
+          <h2 className="mb-10 font-display text-4xl font-bold tracking-tight">
             {travelPage.detail.relatedHeading}
           </h2>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">

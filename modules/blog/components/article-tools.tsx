@@ -76,7 +76,7 @@ export function ArticleTools({ slug, title, body }: ArticleToolsProps) {
 
       {headings.length > 0 && (
         <Card className="gap-3 p-5">
-          <p className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-primary uppercase">
+          <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-primary uppercase">
             <List className="size-3.5" /> {blogPage.article.tocHeading}
           </p>
           <ul className="flex flex-wrap gap-2">
@@ -85,7 +85,7 @@ export function ArticleTools({ slug, title, body }: ArticleToolsProps) {
                 <button
                   type="button"
                   onClick={() => scrollToHeading(h)}
-                  className="rounded-full border px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-foreground"
+                  className="rounded-full border px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-foreground"
                 >
                   0{i + 1}. {h}
                 </button>

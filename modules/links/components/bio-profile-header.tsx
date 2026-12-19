@@ -17,7 +17,7 @@ export function BioProfileHeader() {
         {site.handle} · {site.location}
       </Badge>
 
-      <h1 className="mt-4 font-display text-4xl font-medium tracking-tight sm:text-5xl">{site.name}</h1>
+      <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">{site.name}</h1>
       <p className="mt-2 max-w-md text-muted-foreground">{linksPage.bioSubtitle}</p>
 
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2">

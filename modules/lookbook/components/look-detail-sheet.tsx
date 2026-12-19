@@ -61,7 +61,7 @@ export function LookDetailSheet({ look, saved, onClose, onToggleSave }: LookDeta
 
                 <div className="grid grid-cols-2 gap-3 rounded-2xl border p-4 text-sm">
                   <div>
-                    <p className="text-[11px] font-bold tracking-widest text-subtle uppercase">
+                    <p className="text-[11px] font-semibold tracking-widest text-subtle uppercase">
                       Photographer
                     </p>
                     <p className="mt-1 flex items-center gap-1.5 font-semibold">
@@ -69,7 +69,7 @@ export function LookDetailSheet({ look, saved, onClose, onToggleSave }: LookDeta
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-bold tracking-widest text-subtle uppercase">Palette</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-subtle uppercase">Palette</p>
                     <div className="mt-1.5 flex gap-1.5">
                       {look.palette.map((c) => (
                         <span
@@ -85,7 +85,7 @@ export function LookDetailSheet({ look, saved, onClose, onToggleSave }: LookDeta
                 <Separator />
 
                 <div>
-                  <p className="mb-3 text-[11px] font-bold tracking-[0.22em] text-subtle uppercase">
+                  <p className="mb-3 text-[11px] font-semibold tracking-[0.22em] text-subtle uppercase">
                     Outfit Breakdown
                   </p>
                   <ul className="space-y-2.5">
@@ -95,7 +95,7 @@ export function LookDetailSheet({ look, saved, onClose, onToggleSave }: LookDeta
                         className="glass flex items-center justify-between gap-3 rounded-2xl px-4 py-3"
                       >
                         <div>
-                          <p className="text-[11px] font-bold tracking-wider text-primary uppercase">
+                          <p className="text-[11px] font-semibold tracking-wider text-primary uppercase">
                             {p.slot}
                           </p>
                           <p className="font-semibold">{p.item}</p>

@@ -60,7 +60,7 @@ export function ContactForm({
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-6">
         {isSubmitting && (
           <div className="space-y-3 rounded-2xl border p-4" aria-live="polite">
-            <p className="flex items-center gap-2 text-xs font-bold tracking-widest text-primary uppercase">
+            <p className="flex items-center gap-2 text-xs font-semibold tracking-widest text-primary uppercase">
               <Loader2 className="size-3.5 animate-spin" /> {formCopy.dispatchingLabel}
             </p>
             <Skeleton className="h-3 w-full rounded-full" />

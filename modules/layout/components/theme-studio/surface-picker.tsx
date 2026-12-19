@@ -15,7 +15,9 @@ export function SurfacePicker() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="mb-3 text-[11px] font-bold tracking-[0.22em] text-subtle uppercase">Surface System</p>
+        <p className="mb-3 text-[11px] font-semibold tracking-[0.22em] text-subtle uppercase">
+          Surface System
+        </p>
         <div className="space-y-2">
           {surfaceStyles.map((s) => {
             const selected = s.id === surfaceStyle;
@@ -44,7 +46,9 @@ export function SurfacePicker() {
       <Separator />
 
       <div>
-        <p className="mb-3 text-[11px] font-bold tracking-[0.22em] text-subtle uppercase">Corner Radius</p>
+        <p className="mb-3 text-[11px] font-semibold tracking-[0.22em] text-subtle uppercase">
+          Corner Radius
+        </p>
         <ChoicePills
           ariaLabel="Corner radius scale"
           size="sm"

@@ -95,11 +95,11 @@ export function TravelMap({ destinations }: { destinations: readonly Destination
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="default">{current.coordinates}</Badge>
-            <span className="text-xs font-bold tracking-[0.2em] text-muted-foreground uppercase">
+            <span className="text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase">
               {current.region} · {current.year}
             </span>
           </div>
-          <p className="font-display text-2xl font-medium sm:text-3xl">
+          <p className="font-display text-2xl font-bold sm:text-3xl">
             {current.name}, {current.country}
           </p>
           <p className="text-sm text-muted-foreground">{current.tagline}</p>

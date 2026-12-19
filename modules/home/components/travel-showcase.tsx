@@ -146,7 +146,7 @@ export function TravelShowcase() {
       <div className="relative mx-auto mb-8 flex w-full max-w-7xl flex-col gap-6 px-5 sm:px-8 lg:mb-10 lg:flex-row lg:items-end lg:justify-between lg:px-12">
         <div>
           <Eyebrow className="mb-3">{section.eyebrow}</Eyebrow>
-          <h2 className="max-w-2xl font-display text-4xl leading-[1.03] font-medium tracking-tight text-balance sm:text-6xl">
+          <h2 className="max-w-2xl font-display text-4xl leading-[1.03] font-bold tracking-tight text-balance sm:text-6xl">
             {section.titlePrefix}{" "}
             <span className="text-gradient-animated italic">{section.titleHighlight}</span>
           </h2>
@@ -158,11 +158,11 @@ export function TravelShowcase() {
               <Compass className="travel-compass size-5" />
             </span>
             <div className="leading-tight">
-              <p className="text-[10px] font-bold tracking-[0.22em] text-primary uppercase">
+              <p className="text-[10px] font-semibold tracking-[0.22em] text-primary uppercase">
                 {String(activeIndex + 1).padStart(2, "0")} / {String(TOTAL).padStart(2, "0")} ·{" "}
                 {activeDest.coordinates}
               </p>
-              <p className="font-display text-base font-medium">{activeDest.name}</p>
+              <p className="font-display text-base font-bold">{activeDest.name}</p>
             </div>
           </div>
 
@@ -203,7 +203,7 @@ export function TravelShowcase() {
 
       {/* Interactive Route Progress & Chapter Scrubber */}
       <div className="relative mx-auto mt-8 w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="mb-3 flex items-center justify-between text-[11px] font-bold tracking-[0.2em] text-muted-foreground uppercase">
+        <div className="mb-3 flex items-center justify-between text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
           <span>{section.scrollHint}</span>
           <span>
             {activeDest.country} · {activeDest.days} days

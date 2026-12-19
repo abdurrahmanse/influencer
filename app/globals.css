@@ -13,8 +13,8 @@
 
 :root {
   --radius: 1rem;
-  --theme-font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
-  --theme-font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --theme-font-display: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --theme-font-sans: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
 
   --background: #fbf6f1;
   --foreground: #1a1320;
@@ -171,20 +171,6 @@
   --accent: #381326;
 }
 
-/* ── Font pairings ── */
-[data-font="editorial"] {
-  --theme-font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
-  --theme-font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-}
-[data-font="runway"] {
-  --theme-font-display: "Playfair Display Variable", Georgia, serif;
-  --theme-font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
-}
-[data-font="modernist"] {
-  --theme-font-display: "Syne Variable", ui-sans-serif, sans-serif;
-  --theme-font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
-}
-
 /* ── Radius scales ── */
 [data-radius="sharp"] {
   --radius: 0.35rem;
@@ -271,6 +257,7 @@
 
   --font-display: var(--theme-font-display);
   --font-sans: var(--theme-font-sans);
+  --font-mono: var(--theme-font-sans);
 
   --shadow-glass: var(--glass-shadow);
 
@@ -348,8 +335,22 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-weight: 600;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+[data-slot="card-title"],
+[data-slot="dialog-title"],
+[data-slot="sheet-title"] {
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 ::selection {
@@ -538,10 +539,12 @@ body {
 .prose-aria {
   color: var(--muted-foreground);
   font-size: 1.08rem;
+  font-weight: 600;
   line-height: 1.85;
 }
 .prose-aria h2 {
   font-family: var(--font-display);
+  font-weight: 700;
   color: var(--foreground);
   font-size: 1.9rem;
   line-height: 1.2;
@@ -549,6 +552,7 @@ body {
 }
 .prose-aria h3 {
   font-family: var(--font-display);
+  font-weight: 700;
   color: var(--foreground);
   font-size: 1.4rem;
   margin: 2rem 0 0.75rem;
@@ -591,6 +595,7 @@ body {
 }
 .prose-aria strong {
   color: var(--foreground);
+  font-weight: 600;
 }
 .prose-aria table {
   width: 100%;
@@ -606,6 +611,7 @@ body {
 }
 .prose-aria th {
   color: var(--foreground);
+  font-weight: 600;
 }
 .prose-aria hr {
   border: none;

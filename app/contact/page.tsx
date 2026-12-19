@@ -53,7 +53,7 @@ export default function ContactPage() {
             </Card>
             <AvailabilityCard />
             <Card className="gap-3 p-6">
-              <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">
+              <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
                 {contactPage.socialsHeading}
               </p>
               <SocialLinks variant="grid" showFollowers={false} />
@@ -64,7 +64,7 @@ export default function ContactPage() {
 
       <Section className="pt-0">
         <Container className="max-w-3xl">
-          <h2 className="mb-8 text-center font-display text-4xl font-medium tracking-tight">
+          <h2 className="mb-8 text-center font-display text-4xl font-bold tracking-tight">
             {contactPage.faqHeading}
           </h2>
           <FaqAccordion items={contactFaqs} />

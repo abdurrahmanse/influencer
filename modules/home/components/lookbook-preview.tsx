@@ -66,10 +66,10 @@ export function LookbookPreview() {
                   </div>
 
                   <div className="absolute inset-x-0 bottom-0 p-8 text-white">
-                    <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.22em] text-brand-2 uppercase">
+                    <p className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.22em] text-brand-2 uppercase">
                       <MapPin className="size-3.5" /> {heroLook.location} · Photo by {heroLook.photographer}
                     </p>
-                    <h3 className="mt-2 font-display text-4xl font-medium sm:text-5xl">{heroLook.title}</h3>
+                    <h3 className="mt-2 font-display text-4xl font-bold sm:text-5xl">{heroLook.title}</h3>
                     <p className="mt-3 max-w-lg text-sm text-white/80">{heroLook.notes}</p>
                   </div>
                 </div>
@@ -100,10 +100,10 @@ export function LookbookPreview() {
                         {look.season}
                       </Badge>
                       <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                        <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-widest text-white/75 uppercase">
+                        <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-widest text-white/75 uppercase">
                           <MapPin className="size-3" /> {look.location}
                         </p>
-                        <h3 className="mt-1 font-display text-2xl font-medium sm:text-3xl">{look.title}</h3>
+                        <h3 className="mt-1 font-display text-2xl font-bold sm:text-3xl">{look.title}</h3>
                         <p className="mt-1 text-xs text-white/75">
                           {look.client} · {look.pieces.length} pieces styled
                         </p>

@@ -28,7 +28,7 @@ export function RotatingStamp({
         <defs>
           <path id={id} d="M 60,60 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
         </defs>
-        <text className="fill-foreground text-[9.4px] font-bold tracking-[0.23em] uppercase">
+        <text className="fill-foreground text-[9.4px] font-semibold tracking-[0.23em] uppercase">
           <textPath href={`#${id}`} startOffset="0%">
             {text}
           </textPath>

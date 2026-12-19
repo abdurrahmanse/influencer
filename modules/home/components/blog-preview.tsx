@@ -68,7 +68,7 @@ export function BlogPreview() {
                 <Badge variant="glass" className="mb-3 text-white">
                   {activePost.category}
                 </Badge>
-                <h3 className="font-display text-3xl leading-tight font-medium">{activePost.title}</h3>
+                <h3 className="font-display text-3xl leading-tight font-bold">{activePost.title}</h3>
                 <p className="mt-2 line-clamp-2 text-sm text-white/75">{activePost.excerpt}</p>
               </div>
             </Link>
@@ -93,7 +93,7 @@ export function BlogPreview() {
                   <div className="flex gap-5 sm:gap-8">
                     <span
                       className={cn(
-                        "font-display text-3xl font-medium transition-colors sm:text-4xl",
+                        "font-display text-3xl font-semibold transition-colors sm:text-4xl",
                         active ? "text-primary" : "text-subtle",
                       )}
                     >
@@ -109,7 +109,7 @@ export function BlogPreview() {
                           <Clock className="size-3.5" /> {minutesToRead(post.body)} min
                         </span>
                       </div>
-                      <h3 className="font-display text-2xl leading-snug font-medium text-balance sm:text-3xl">
+                      <h3 className="font-display text-2xl leading-snug font-bold text-balance sm:text-3xl">
                         {post.title}
                       </h3>
                       <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>

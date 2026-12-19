@@ -79,11 +79,11 @@ export default function CollabPage() {
       <Section className="pt-0">
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="mb-8 font-display text-4xl font-medium tracking-tight">{collabPage.faqHeading}</h2>
+            <h2 className="mb-8 font-display text-4xl font-bold tracking-tight">{collabPage.faqHeading}</h2>
             <FaqAccordion items={collabFaqs} />
           </div>
           <Card variant="strong" className="p-6 sm:p-10">
-            <h2 className="mb-2 font-display text-3xl font-medium">{collabPage.pitchHeading}</h2>
+            <h2 className="mb-2 font-display text-3xl font-bold">{collabPage.pitchHeading}</h2>
             <p className="mb-8 text-muted-foreground">{collabPage.pitchDescription}</p>
             <ContactForm defaultTopic="Brand partnership" />
           </Card>

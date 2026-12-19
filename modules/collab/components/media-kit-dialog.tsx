@@ -76,14 +76,14 @@ export function MediaKitDialog() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <p className="mb-2 text-xs font-bold tracking-[0.2em] text-subtle uppercase">
+              <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-subtle uppercase">
                 {mediaKitContent.channelsHeading}
               </p>
               <SocialLinks variant="rows" />
             </div>
 
             <div>
-              <p className="mb-2 text-xs font-bold tracking-[0.2em] text-subtle uppercase">
+              <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-subtle uppercase">
                 {mediaKitContent.demographicsHeading}
               </p>
               <ul className="space-y-2 text-sm text-muted-foreground">

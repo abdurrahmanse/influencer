@@ -14,7 +14,7 @@ export function Footer() {
       <Container className="relative">
         <div className="grid gap-14 lg:grid-cols-[1.3fr_1fr_1fr]">
           <div>
-            <p className="font-display text-4xl leading-tight font-medium sm:text-5xl">
+            <p className="font-display text-4xl leading-tight font-bold sm:text-5xl">
               {footerContent.heading}{" "}
               <span className="text-gradient-animated italic">{footerContent.highlight}</span>
             </p>

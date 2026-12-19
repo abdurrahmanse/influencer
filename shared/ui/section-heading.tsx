@@ -35,7 +35,7 @@ export function SectionHeading({
         </Reveal>
         <SplitHeading
           text={title}
-          className="font-display text-4xl leading-[1.05] font-medium tracking-tight text-balance sm:text-6xl"
+          className="font-display text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-6xl"
         />
         {description && (
           <Reveal delay={0.15}>

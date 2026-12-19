@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Search, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,7 +19,7 @@ export function Navbar() {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { menuOpen, setMenuOpen, setCommandOpen } = useUiStore();
+  const { menuOpen, setMenuOpen } = useUiStore();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -78,18 +78,6 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setCommandOpen(true)}
-              aria-label="Open command menu"
-              className="glass hidden h-11 items-center gap-2.5 rounded-full px-3.5 text-sm text-muted-foreground transition-colors hover:text-foreground sm:flex"
-            >
-              <Search className="size-4" />
-              <span className="hidden xl:inline">{navbarContent.searchLabel}</span>
-              <kbd className="hidden rounded-md bg-border px-1.5 py-0.5 text-[10px] font-bold tracking-wider xl:inline">
-                {navbarContent.shortcut}
-              </kbd>
-            </button>
             <SavedDrawer />
             <ThemeSwitcher />
             <Button asChild className="hidden sm:inline-flex">

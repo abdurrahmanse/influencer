@@ -62,8 +62,6 @@ export const headlineStats = [
 ] as const;
 
 export const navbarContent = {
-  searchLabel: "Search",
-  shortcut: "⌘K",
   ctaLabel: "Let's talk",
   ctaHref: "/contact",
 } as const;

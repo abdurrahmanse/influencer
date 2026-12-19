@@ -11,7 +11,8 @@ import "./globals.css";
 import { CommandPalette } from "@/modules/layout/components/command-palette";
 import { Footer } from "@/modules/layout/components/footer";
 import { Navbar } from "@/modules/layout/components/navbar";
-import { site } from "@/data/site";
+import { site, socials } from "@/data/site";
+import { JsonLd } from "@/shared/components/json-ld";
 import { Providers } from "@/shared/providers/providers";
 import { ColorThemeScript } from "@/shared/theme/color-theme-script";
 import { CustomCursor } from "@/shared/ui/custom-cursor";
@@ -40,18 +41,46 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: site.name,
+      alternateName: site.handle,
+      description: site.description,
+      url: site.url,
+      sameAs: socials.map((s) => s.href),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: site.name,
+      description: site.description,
+      url: site.url,
+    },
+  ];
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <ColorThemeScript />
       </head>
       <body className="grain min-h-dvh antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:rounded-full focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+        >
+          Skip to main content
+        </a>
+        <JsonLd data={structuredData} />
         <Providers>
           <ScrollProgress />
           <CustomCursor />
           <Navbar />
           <CommandPalette />
-          <main id="main">{children}</main>
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
           <Footer />
         </Providers>
       </body>

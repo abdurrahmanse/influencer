@@ -7,7 +7,7 @@ export const collabPage = {
     eyebrow: "Collaborate",
     title: "Reach people who actually watch to the end.",
     description: "Five million followers, an average 62% watch-through rate and an audience that books the trip.",
-    image: "/images/hero-editorial.png",
+    image: "/images/hero-editorial.jpg",
     metaTag: "MEDIA KIT · 2026 / 2027",
     stats: [
       { label: "Watch-through", value: "62%" },

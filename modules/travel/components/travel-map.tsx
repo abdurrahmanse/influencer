@@ -1,10 +1,13 @@
 "use client";
 
+import { ArrowUpRight, Calendar, Clock } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 import type { Destination } from "@/data/travel";
 import { cn } from "@/shared/lib/cn";
+import { ArtImage } from "@/shared/ui/art-image";
+import { Badge } from "@/shared/ui/badge";
 
 /** Stylised world map: dotted continents are suggested by a point grid, destinations are animated pins. */
 export function TravelMap({ destinations }: { destinations: readonly Destination[] }) {
@@ -54,6 +57,7 @@ export function TravelMap({ destinations }: { destinations: readonly Destination
               type="button"
               onClick={() => setActive(d.slug)}
               onMouseEnter={() => setActive(d.slug)}
+              onFocus={() => setActive(d.slug)}
               aria-label={`${d.name}, ${d.country}`}
               aria-pressed={isActive}
               className="absolute -translate-x-1/2 -translate-y-1/2 outline-none"
@@ -75,22 +79,38 @@ export function TravelMap({ destinations }: { destinations: readonly Destination
         key={current.slug}
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+        className="glass-strong relative mt-6 flex flex-col gap-5 rounded-3xl p-4 sm:flex-row sm:items-center sm:p-5"
       >
-        <div>
-          <p className="text-xs font-bold tracking-[0.22em] text-primary uppercase">
-            {current.region} · {current.year}
-          </p>
-          <p className="mt-1 font-display text-3xl font-medium">
+        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl sm:w-44">
+          <ArtImage src={current.image} seed={current.art.seed} variant={current.art.variant} alt={current.name} />
+        </div>
+
+        <div className="min-w-0 flex-1 space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="default">{current.coordinates}</Badge>
+            <span className="text-xs font-bold tracking-[0.2em] text-muted-foreground uppercase">
+              {current.region} · {current.year}
+            </span>
+          </div>
+          <p className="font-display text-2xl font-medium sm:text-3xl">
             {current.name}, {current.country}
           </p>
-          <p className="mt-1 text-muted-foreground">{current.tagline}</p>
+          <p className="text-sm text-muted-foreground">{current.tagline}</p>
+          <p className="flex flex-wrap items-center gap-4 text-xs font-semibold text-muted-foreground">
+            <span className="flex items-center gap-1.5">
+              <Clock className="size-3.5 text-primary" /> {current.days} days
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Calendar className="size-3.5 text-primary" /> Best: {current.bestSeason}
+            </span>
+          </p>
         </div>
+
         <Link
           href={`/travel/${current.slug}`}
-          className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105"
+          className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105"
         >
-          Read the journey
+          Read the journey <ArrowUpRight className="size-4" />
         </Link>
       </motion.div>
     </div>

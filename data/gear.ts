@@ -20,7 +20,7 @@ export const gearPage = {
     title: "Everything I carry across 63 countries.",
     description:
       "No sponsored fluff—just the cameras, audio tools and travel workhorses that survived deserts, monsoons and 14-hour flights.",
-    image: "/images/creator-kit.png",
+    image: "/images/creator-kit.jpg",
     metaTag: "7.0 KG · ONE-BAG RULE",
     stats: [
       { label: "Total pieces", value: "12" },

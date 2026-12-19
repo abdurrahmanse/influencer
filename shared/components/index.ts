@@ -6,6 +6,8 @@ export { CopyButton } from "./copy-button";
 export { CreatorAvatar } from "./creator-avatar";
 export { Eyebrow } from "./eyebrow";
 export { InfoTile } from "./info-tile";
+export { JsonLd } from "./json-ld";
+export { PagerNav } from "./pager-nav";
 export { SearchInput } from "./search-input";
 export {
   BlogGridSkeleton,

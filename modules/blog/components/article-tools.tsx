@@ -9,6 +9,8 @@ import { site } from "@/data/site";
 import { BookmarkButton } from "@/shared/components/bookmark-button";
 import { CopyButton } from "@/shared/components/copy-button";
 import { CreatorAvatar } from "@/shared/components/creator-avatar";
+import { slugifyHeading } from "@/shared/lib/format";
+import { getLenis } from "@/shared/providers/smooth-scroll-provider";
 import { useBookmarksStore } from "@/shared/store/bookmarks-store";
 import { Card } from "@/shared/ui/card";
 import { Progress } from "@/shared/ui/progress";
@@ -32,6 +34,14 @@ export function ArticleTools({ slug, title, body }: ArticleToolsProps) {
     .split("\n")
     .filter((line) => line.startsWith("## "))
     .map((line) => line.replace("## ", "").trim());
+
+  const scrollToHeading = (heading: string) => {
+    const el = document.getElementById(slugifyHeading(heading));
+    if (!el) return;
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(el, { offset: -96 });
+    else el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <div className="mb-10 space-y-6">
@@ -71,8 +81,14 @@ export function ArticleTools({ slug, title, body }: ArticleToolsProps) {
           </p>
           <ul className="flex flex-wrap gap-2">
             {headings.map((h, i) => (
-              <li key={h} className="rounded-full border px-3.5 py-1 text-xs font-medium text-muted-foreground">
-                0{i + 1}. {h}
+              <li key={h}>
+                <button
+                  type="button"
+                  onClick={() => scrollToHeading(h)}
+                  className="rounded-full border px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-foreground"
+                >
+                  0{i + 1}. {h}
+                </button>
               </li>
             ))}
           </ul>

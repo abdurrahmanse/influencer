@@ -23,9 +23,11 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEventListener } from "usehooks-ts";
 import { posts } from "@/data/blog";
+import { gearItems } from "@/data/gear";
 import { looks } from "@/data/lookbook";
 import { navLinks, socials } from "@/data/site";
 import { destinations } from "@/data/travel";
+import { videos } from "@/data/videos";
 import { useUiStore } from "@/shared/store/ui-store";
 import { useColorTheme } from "@/shared/theme/color-theme-store";
 import { colorThemes, fontPairings, surfaceStyles } from "@/shared/theme/themes";
@@ -74,7 +76,7 @@ export function CommandPalette() {
 
   return (
     <CommandDialog open={commandOpen} onOpenChange={setCommandOpen}>
-      <CommandInput placeholder="Search pages, looks, journeys, themes…" />
+      <CommandInput placeholder="Search pages, films, looks, journeys, gear, themes…" />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
 
@@ -89,6 +91,16 @@ export function CommandPalette() {
               </CommandItem>
             );
           })}
+        </CommandGroup>
+
+        <CommandGroup heading="Films">
+          {videos.map((v) => (
+            <CommandItem key={v.slug} value={`film video ${v.title} ${v.category}`} onSelect={() => go("/videos")}>
+              <Play />
+              {v.title}
+              <span className="ml-auto text-xs text-muted-foreground">{v.duration}</span>
+            </CommandItem>
+          ))}
         </CommandGroup>
 
         <CommandGroup heading="Lookbook">
@@ -114,6 +126,16 @@ export function CommandPalette() {
             <CommandItem key={p.slug} value={`post ${p.title}`} onSelect={() => go(`/blog/${p.slug}`)}>
               <BookOpen />
               {p.title}
+            </CommandItem>
+          ))}
+        </CommandGroup>
+
+        <CommandGroup heading="Gear">
+          {gearItems.map((g) => (
+            <CommandItem key={g.id} value={`gear kit ${g.name} ${g.category}`} onSelect={() => go("/gear")}>
+              <Backpack />
+              {g.name}
+              <span className="ml-auto text-xs text-muted-foreground">{g.weightGrams}g</span>
             </CommandItem>
           ))}
         </CommandGroup>

@@ -16,7 +16,7 @@ export const heroContent = {
   introSuffix: "across 63 countries, with 5 million people along for the ride.",
   primaryCta: { label: "Watch the films", href: "/videos" },
   secondaryCta: { label: "Explore lookbook", href: "/lookbook" },
-  featuredImage: "/images/hero-editorial.png",
+  featuredImage: "/images/hero-editorial.jpg",
   featuredCaption: "Erg Chebbi · Sahara Campaign",
   stampText: "5.1M COMMUNITY · 63 COUNTRIES · ",
   recBadge: "REC · 4K 60FPS",
@@ -24,7 +24,7 @@ export const heroContent = {
     eyebrow: "Latest Premiere",
     title: "24 Hours in the Sahara",
     href: "/videos",
-    image: "/images/sahara-dunes.png",
+    image: "/images/sahara-dunes.jpg",
   },
 } as const;
 
@@ -91,7 +91,7 @@ export const socialHighlights = [
     title: "24 Hours Alone in the Sahara hit 4.8M views",
     metric: "4.8M views · 198K likes",
     href: "/videos",
-    image: "/images/sahara-dunes.png",
+    image: "/images/sahara-dunes.jpg",
   },
   {
     platform: "instagram" as const,
@@ -99,7 +99,7 @@ export const socialHighlights = [
     title: "Behind the scenes of Desert Couture in Erg Chebbi",
     metric: "840K plays · 64K saves",
     href: "/lookbook",
-    image: "/images/lookbook-couture.png",
+    image: "/images/lookbook-couture.jpg",
   },
   {
     platform: "facebook" as const,
@@ -107,7 +107,7 @@ export const socialHighlights = [
     title: "Street Food of Old Dhaka crossed 110K shares",
     metric: "3.1M views · 110K shares",
     href: "/videos",
-    image: "/images/dhaka-food.png",
+    image: "/images/dhaka-food.jpg",
   },
   {
     platform: "tiktok" as const,
@@ -115,7 +115,7 @@ export const socialHighlights = [
     title: "How everything fits in one 35L backpack",
     metric: "1.9M views · 42K bookmarks",
     href: "/gear",
-    image: "/images/creator-kit.png",
+    image: "/images/creator-kit.jpg",
   },
 ] as const;
 
@@ -138,6 +138,7 @@ export const homeSections = {
     eyebrow: "Journeys",
     titlePrefix: "Six chapters. One restless",
     titleHighlight: "compass.",
+    scrollHint: "Scroll or pick a chapter",
     ctaLabel: "Open the atlas",
     ctaHref: "/travel",
   },
@@ -167,7 +168,7 @@ export const homeSections = {
     titlePrefix: "Let's make something",
     titleHighlight: "unforgettable.",
     description: "Brand partnerships, speaking, productions and travel campaigns. Open for 2027 bookings.",
-    backgroundImage: "/images/sahara-dunes.png",
+    backgroundImage: "/images/sahara-dunes.jpg",
     stampText: "WORLDWIDE PRODUCTIONS · 2027 · ",
     primaryCta: { label: "View media kit", href: "/collab" },
     secondaryCta: { label: "Say hello", href: "/contact" },

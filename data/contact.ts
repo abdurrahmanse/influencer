@@ -10,7 +10,7 @@ export const contactPage = {
     eyebrow: "Contact",
     title: "Say hello. I read everything.",
     description: "Collaborations, speaking, press or a simple thank-you, all welcome.",
-    image: "/images/portrait-studio.png",
+    image: "/images/portrait-studio.jpg",
     metaTag: "BOOKING DESK · < 48H",
     stats: [
       { label: "Reply SLA", value: "< 48h" },

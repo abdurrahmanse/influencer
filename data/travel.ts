@@ -28,7 +28,7 @@ export const travelPage = {
     eyebrow: "Journeys",
     title: "An atlas of places worth the long way round.",
     description: "Every expedition, mapped. Pick a pin, read the story, steal the itinerary.",
-    image: "/images/patagonia-peaks.png",
+    image: "/images/patagonia-peaks.jpg",
     metaTag: "63 COUNTRIES · 142K KM",
     stats: [
       { label: "Countries", value: "63" },
@@ -66,7 +66,7 @@ export const destinations: readonly Destination[] = [
       { day: "Day 5–6", title: "Into the Erg", text: "Camel trek at dusk, drum circle, and a full night of astrophotography." },
     ],
     art: { seed: "sahara", variant: "landscape" },
-    image: "/images/sahara-dunes.png",
+    image: "/images/sahara-dunes.jpg",
   },
   {
     slug: "kyoto-japan",
@@ -88,7 +88,7 @@ export const destinations: readonly Destination[] = [
       { day: "Day 7–9", title: "Night Kyoto", text: "Lantern-lit Pontocho, hidden jazz bars and the film that started it all." },
     ],
     art: { seed: "kyoto", variant: "orbit" },
-    image: "/images/kyoto-night.png",
+    image: "/images/kyoto-night.jpg",
   },
   {
     slug: "ring-road-iceland",
@@ -110,7 +110,7 @@ export const destinations: readonly Destination[] = [
       { day: "Day 6–7", title: "Snæfellsnes", text: "Lava fields, Kirkjufell and a final soak at dawn." },
     ],
     art: { seed: "iceland", variant: "landscape" },
-    image: "/images/iceland-road.png",
+    image: "/images/iceland-road.jpg",
   },
   {
     slug: "santorini-greece",
@@ -131,7 +131,7 @@ export const destinations: readonly Destination[] = [
       { day: "Day 3–5", title: "South & Vineyards", text: "Red Beach, Akrotiri and sunset wine on volcanic soil." },
     ],
     art: { seed: "santorini", variant: "landscape" },
-    image: "/images/santorini-dawn.png",
+    image: "/images/santorini-dawn.jpg",
   },
   {
     slug: "sylhet-bangladesh",
@@ -152,7 +152,7 @@ export const destinations: readonly Destination[] = [
       { day: "Day 3–4", title: "Ratargul & Jaflong", text: "Paddling through flooded forest, then crystal rivers at the border." },
     ],
     art: { seed: "sylhet", variant: "abstract" },
-    image: "/images/dhaka-food.png",
+    image: "/images/dhaka-food.jpg",
   },
   {
     slug: "patagonia-chile",
@@ -174,7 +174,7 @@ export const destinations: readonly Destination[] = [
       { day: "Day 8–10", title: "The Towers", text: "A 4 a.m. climb for the sunrise everyone dreams about." },
     ],
     art: { seed: "patagonia", variant: "landscape" },
-    image: "/images/patagonia-peaks.png",
+    image: "/images/patagonia-peaks.jpg",
   },
 ];
 

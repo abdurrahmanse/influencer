@@ -11,8 +11,8 @@ export const site = {
   location: "Dhaka · Everywhere",
   year: 2026,
   portraitSeed: "aria-portrait",
-  portraitImage: "/images/portrait-studio.png",
-  heroImage: "/images/hero-editorial.png",
+  portraitImage: "/images/portrait-studio.jpg",
+  heroImage: "/images/hero-editorial.jpg",
   themeColors: {
     light: "#fbf6f1",
     dark: "#0b0710",
@@ -48,10 +48,10 @@ export const topNavLinks = [
 ] as const;
 
 export const socials = [
-  { id: "youtube", label: "YouTube", href: "https://youtube.com", followers: 2_400_000 },
-  { id: "facebook", label: "Facebook", href: "https://facebook.com", followers: 1_300_000 },
-  { id: "instagram", label: "Instagram", href: "https://instagram.com", followers: 860_000 },
-  { id: "tiktok", label: "TikTok", href: "https://tiktok.com", followers: 540_000 },
+  { id: "youtube", label: "YouTube", href: "https://youtube.com/@arianoor", followers: 2_400_000 },
+  { id: "facebook", label: "Facebook", href: "https://facebook.com/arianoor", followers: 1_300_000 },
+  { id: "instagram", label: "Instagram", href: "https://instagram.com/arianoor", followers: 860_000 },
+  { id: "tiktok", label: "TikTok", href: "https://tiktok.com/@arianoor", followers: 540_000 },
 ] as const;
 
 export const headlineStats = [

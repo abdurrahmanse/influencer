@@ -11,13 +11,17 @@ const labels: Partial<Record<CursorVariant, string>> = {
   drag: "Drag",
 };
 
-/** Custom blend-mode cursor (fine pointers only). Elements opt in with data-cursor="view|play|drag|hover". */
+/** Custom blend-mode cursor (fine pointers only, hides on viewport leave, honors reduced motion). */
 export function CustomCursor() {
-  const enabled = useMediaQuery("(pointer: fine)", { initializeWithValue: false });
+  const fine = useMediaQuery("(pointer: fine)", { initializeWithValue: false });
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)", { initializeWithValue: false });
+  const enabled = fine && !reduceMotion;
   const cursor = useUiStore((s) => s.cursor);
   const setCursor = useUiStore((s) => s.setCursor);
+
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
+  const opacity = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 500, damping: 40, mass: 0.4 });
   const sy = useSpring(y, { stiffness: 500, damping: 40, mass: 0.4 });
 
@@ -27,6 +31,10 @@ export function CustomCursor() {
     const move = (e: PointerEvent) => {
       x.set(e.clientX);
       y.set(e.clientY);
+      opacity.set(1);
+    };
+    const leave = () => {
+      opacity.set(0);
     };
     const over = (e: PointerEvent) => {
       const target = e.target as HTMLElement | null;
@@ -37,11 +45,13 @@ export function CustomCursor() {
 
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("pointerover", over, { passive: true });
+    document.addEventListener("mouseleave", leave);
     return () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerover", over);
+      document.removeEventListener("mouseleave", leave);
     };
-  }, [enabled, x, y, setCursor]);
+  }, [enabled, x, y, opacity, setCursor]);
 
   if (!enabled) return null;
 
@@ -52,7 +62,7 @@ export function CustomCursor() {
     <motion.div
       aria-hidden
       className="pointer-events-none fixed top-0 left-0 z-[200] hidden items-center justify-center rounded-full mix-blend-difference md:flex"
-      style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%" }}
+      style={{ x: sx, y: sy, opacity, translateX: "-50%", translateY: "-50%" }}
       animate={{ width: size, height: size }}
       transition={{ type: "spring", stiffness: 300, damping: 24 }}
     >

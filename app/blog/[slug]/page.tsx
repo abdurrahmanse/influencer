@@ -8,6 +8,8 @@ import { ArticleTools } from "@/modules/blog/components/article-tools";
 import { PostBody } from "@/modules/blog/components/post-body";
 import { PostCard } from "@/modules/blog/components/post-card";
 import { NewsletterForm } from "@/modules/newsletter/components/newsletter-form";
+import { JsonLd } from "@/shared/components/json-ld";
+import { PagerNav } from "@/shared/components/pager-nav";
 import { formatDate, minutesToRead } from "@/shared/lib/format";
 import { ArtImage } from "@/shared/ui/art-image";
 import { Badge } from "@/shared/ui/badge";
@@ -28,7 +30,13 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   return {
     title: post.title,
     description: post.excerpt,
-    openGraph: { type: "article", title: post.title, description: post.excerpt, publishedTime: post.date },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.date,
+      images: post.image ? [post.image] : undefined,
+    },
   };
 }
 
@@ -37,10 +45,23 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const post = getPost(slug);
   if (!post) notFound();
 
+  const idx = posts.findIndex((p) => p.slug === post.slug);
+  const prevPost = idx > 0 ? posts[idx - 1] : undefined;
+  const nextPost = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : undefined;
   const more = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    author: { "@type": "Person", name: site.name },
+    image: post.image ? `${site.url}${post.image}` : undefined,
+  };
 
   return (
     <article>
+      <JsonLd data={articleSchema} />
       <header className="relative overflow-hidden pt-40 pb-12 sm:pt-48">
         <div className="bg-aurora pointer-events-none absolute inset-0 opacity-40" />
         <Container className="relative max-w-4xl">
@@ -79,6 +100,11 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         <ArticleTools slug={post.slug} title={post.title} body={post.body} />
         <PostBody markdown={post.body} />
         <Separator className="my-14" />
+        <PagerNav
+          prev={prevPost && { href: `/blog/${prevPost.slug}`, label: "Previous story", title: prevPost.title }}
+          next={nextPost && { href: `/blog/${nextPost.slug}`, label: "Next story", title: nextPost.title }}
+          className="mb-12"
+        />
         <Card variant="strong" className="gap-4 p-8">
           <h2 className="font-display text-3xl font-medium">{blogPage.article.newsletterHeading}</h2>
           <p className="text-muted-foreground">{blogPage.article.newsletterDescription}</p>

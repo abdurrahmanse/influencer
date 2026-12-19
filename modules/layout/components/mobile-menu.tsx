@@ -33,6 +33,7 @@ export function MobileMenu({ open, isActive }: MobileMenuProps) {
               >
                 <Link
                   href={link.href}
+                  aria-current={isActive(link.href) ? "page" : undefined}
                   className={cn(
                     "block font-display text-4xl tracking-tight sm:text-5xl",
                     isActive(link.href) ? "text-gradient" : "text-foreground",

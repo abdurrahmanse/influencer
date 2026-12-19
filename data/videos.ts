@@ -25,7 +25,7 @@ export const videosPage = {
     eyebrow: "Films",
     title: "Every frame, a small adventure.",
     description: "Over 400 films across YouTube and Facebook. Filter by mood, press play, get lost.",
-    image: "/images/kyoto-night.png",
+    image: "/images/kyoto-night.jpg",
     metaTag: "4K · 60FPS ARCHIVE",
     stats: [
       { label: "Total films", value: "412+" },
@@ -67,7 +67,7 @@ export const videos: readonly Video[] = [
     date: "2026-09-12",
     description: "One camel, one tent and a sky that rewrote my idea of silence.",
     art: { seed: "sahara", variant: "landscape" },
-    image: "/images/sahara-dunes.png",
+    image: "/images/sahara-dunes.jpg",
     featured: true,
   },
   {
@@ -80,7 +80,7 @@ export const videos: readonly Video[] = [
     date: "2026-07-30",
     description: "Lantern alleys, tea masters and the city nobody films.",
     art: { seed: "kyoto", variant: "orbit" },
-    image: "/images/kyoto-night.png",
+    image: "/images/kyoto-night.jpg",
     featured: true,
   },
   {
@@ -93,7 +93,7 @@ export const videos: readonly Video[] = [
     date: "2026-06-18",
     description: "Bakarkhani at dawn, kacchi at noon, falooda till late.",
     art: { seed: "dhaka", variant: "abstract" },
-    image: "/images/dhaka-food.png",
+    image: "/images/dhaka-food.jpg",
     featured: true,
   },
   {
@@ -106,7 +106,7 @@ export const videos: readonly Video[] = [
     date: "2026-05-04",
     description: "Waterfalls, black beaches and a campervan with no heating.",
     art: { seed: "iceland", variant: "landscape" },
-    image: "/images/iceland-road.png",
+    image: "/images/iceland-road.jpg",
     featured: true,
   },
   {
@@ -119,7 +119,7 @@ export const videos: readonly Video[] = [
     date: "2026-03-22",
     description: "My full kit, settings and editing workflow, no gatekeeping.",
     art: { seed: "gear", variant: "orbit" },
-    image: "/images/creator-kit.png",
+    image: "/images/creator-kit.jpg",
   },
   {
     slug: "a-week-in-my-life-on-the-road",
@@ -131,7 +131,7 @@ export const videos: readonly Video[] = [
     date: "2026-02-09",
     description: "Airports, chaos, small wins and a very bad hotel breakfast.",
     art: { seed: "road", variant: "portrait" },
-    image: "/images/hero-editorial.png",
+    image: "/images/hero-editorial.jpg",
   },
   {
     slug: "santorini-without-the-crowds",
@@ -143,7 +143,7 @@ export const videos: readonly Video[] = [
     date: "2026-01-14",
     description: "Sunrise terraces and the quiet side of the postcard island.",
     art: { seed: "santorini", variant: "landscape" },
-    image: "/images/santorini-dawn.png",
+    image: "/images/santorini-dawn.jpg",
   },
   {
     slug: "monsoon-in-sylhet",
@@ -155,7 +155,7 @@ export const videos: readonly Video[] = [
     date: "2025-11-02",
     description: "Tea gardens, living root bridges and rain that never stops.",
     art: { seed: "sylhet", variant: "abstract" },
-    image: "/images/patagonia-peaks.png",
+    image: "/images/patagonia-peaks.jpg",
   },
 ];
 

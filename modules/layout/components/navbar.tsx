@@ -58,6 +58,7 @@ export function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
+                  aria-current={isActive(link.href) ? "page" : undefined}
                   className={cn(
                     "relative rounded-full px-3.5 py-2 text-sm font-semibold transition-colors",
                     isActive(link.href) ? "text-foreground" : "text-muted-foreground hover:text-foreground",
@@ -81,11 +82,11 @@ export function Navbar() {
               type="button"
               onClick={() => setCommandOpen(true)}
               aria-label="Open command menu"
-              className="glass hidden h-11 items-center gap-2.5 rounded-full px-3.5 text-sm text-muted-foreground transition-colors hover:text-foreground xl:flex"
+              className="glass hidden h-11 items-center gap-2.5 rounded-full px-3.5 text-sm text-muted-foreground transition-colors hover:text-foreground sm:flex"
             >
               <Search className="size-4" />
-              {navbarContent.searchLabel}
-              <kbd className="rounded-md bg-border px-1.5 py-0.5 text-[10px] font-bold tracking-wider">
+              <span className="hidden xl:inline">{navbarContent.searchLabel}</span>
+              <kbd className="hidden rounded-md bg-border px-1.5 py-0.5 text-[10px] font-bold tracking-wider xl:inline">
                 {navbarContent.shortcut}
               </kbd>
             </button>

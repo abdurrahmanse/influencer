@@ -34,7 +34,7 @@ export const lookbookPage = {
     title: "Dressed for the horizon, styled for the frame.",
     description:
       "Editorial campaigns, travel-ready silhouettes and piece-by-piece outfit credits from six seasons on the road.",
-    image: "/images/lookbook-couture.png",
+    image: "/images/lookbook-couture.jpg",
     metaTag: "ISSUE 06 · 2026",
     cta: { label: "Book an editorial campaign", href: "/collab" },
   },
@@ -60,7 +60,7 @@ export const looks: readonly LookbookItem[] = [
       { slot: "Footwear", item: "Suede Desert Boots", brand: "Vero Atelier" },
     ],
     art: { seed: "look-sahara", variant: "fashion" },
-    image: "/images/hero-editorial.png",
+    image: "/images/hero-editorial.jpg",
     featured: true,
   },
   {
@@ -79,7 +79,7 @@ export const looks: readonly LookbookItem[] = [
       { slot: "Bag", item: "Minimalist Crossbody", brand: "Nomad Gear" },
     ],
     art: { seed: "look-kyoto", variant: "fashion" },
-    image: "/images/kyoto-night.png",
+    image: "/images/kyoto-night.jpg",
     featured: true,
   },
   {
@@ -98,7 +98,7 @@ export const looks: readonly LookbookItem[] = [
       { slot: "Sandals", item: "Braided Leather Slides", brand: "Vero Atelier" },
     ],
     art: { seed: "look-aegean", variant: "fashion" },
-    image: "/images/lookbook-couture.png",
+    image: "/images/lookbook-couture.jpg",
     featured: true,
   },
   {
@@ -117,7 +117,7 @@ export const looks: readonly LookbookItem[] = [
       { slot: "Earrings", item: "Filigree Silver Drops", brand: "Heritage Craft" },
     ],
     art: { seed: "look-dhaka", variant: "fashion" },
-    image: "/images/portrait-studio.png",
+    image: "/images/portrait-studio.jpg",
   },
   {
     id: "look-alpine-noir",
@@ -135,7 +135,7 @@ export const looks: readonly LookbookItem[] = [
       { slot: "Boots", item: "Insulated Lug Sole", brand: "Trailmark" },
     ],
     art: { seed: "look-alpine", variant: "fashion" },
-    image: "/images/iceland-road.png",
+    image: "/images/iceland-road.jpg",
   },
   {
     id: "look-monsoon-silk",
@@ -153,7 +153,7 @@ export const looks: readonly LookbookItem[] = [
       { slot: "Accessory", item: "Woven Cane Tote", brand: "Bazaar Craft" },
     ],
     art: { seed: "look-sylhet", variant: "fashion" },
-    image: "/images/santorini-dawn.png",
+    image: "/images/santorini-dawn.jpg",
   },
 ];
 

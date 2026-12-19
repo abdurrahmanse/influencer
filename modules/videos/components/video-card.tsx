@@ -1,7 +1,7 @@
 "use client";
 
 import { Eye, Play } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Video } from "@/data/videos";
 import { BookmarkButton } from "@/shared/components/bookmark-button";
 import { cn } from "@/shared/lib/cn";
@@ -19,9 +19,23 @@ export function VideoCard({ video, className }: { video: Video; className?: stri
   const saved = videoSlugs.includes(video.slug);
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    const syncHash = () => {
+      if (window.location.hash === `#${video.slug}`) {
+        setOpen(true);
+      }
+    };
+    const raf = window.requestAnimationFrame(syncHash);
+    window.addEventListener("hashchange", syncHash);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("hashchange", syncHash);
+    };
+  }, [video.slug]);
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <div className={cn("group relative", className)}>
+      <div id={video.slug} className={cn("group relative scroll-mt-28", className)}>
         <DialogTrigger asChild>
           <button type="button" data-cursor="play" className="block w-full text-left outline-none">
             <div className="glass relative aspect-video overflow-hidden rounded-3xl transition-transform duration-500 group-hover:-translate-y-1.5 group-focus-visible:ring-[3px] group-focus-visible:ring-ring/50">

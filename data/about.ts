@@ -7,7 +7,7 @@ export const aboutPage = {
     eyebrow: "About",
     title: "Hi, I'm Aria. I chase quiet moments in loud places.",
     description: "Ten years on the road, a 35L backpack and a studio built for honest visual storytelling.",
-    image: "/images/portrait-studio.png",
+    image: "/images/portrait-studio.jpg",
     metaTag: "DHAKA · EVERYWHERE",
     stats: [
       { label: "Years on road", value: "10+" },
@@ -17,7 +17,7 @@ export const aboutPage = {
   },
   bio: {
     portraitSeed: "aria-portrait",
-    portraitImage: "/images/portrait-studio.png",
+    portraitImage: "/images/portrait-studio.jpg",
     portraitAlt: "Portrait of Aria Noor",
     paragraphs: [
       {

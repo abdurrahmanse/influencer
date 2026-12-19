@@ -1,5 +1,6 @@
 import { Calendar, Clock, Compass, MapPin } from "lucide-react";
 import { travelPage, type Destination } from "@/data/travel";
+import { CopyButton } from "@/shared/components/copy-button";
 import { InfoTile } from "@/shared/components/info-tile";
 import { Timeline } from "@/shared/components/timeline";
 import { Container, Section } from "@/shared/ui/container";
@@ -18,6 +19,13 @@ export function DestinationStory({ destination }: { destination: Destination }) 
     title: step.title,
     description: step.text,
   }));
+
+  const itineraryMarkdown = [
+    `# ${destination.name}, ${destination.country} (${destination.days} Days)`,
+    `Best season: ${destination.bestSeason} · Coordinates: ${destination.coordinates}`,
+    "",
+    ...destination.itinerary.map((s) => `## ${s.day} — ${s.title}\n${s.text}`),
+  ].join("\n\n");
 
   return (
     <Section className="pt-12">
@@ -52,7 +60,20 @@ export function DestinationStory({ destination }: { destination: Destination }) 
           </div>
 
           <div>
-            <h2 className="mb-8 font-display text-4xl font-medium tracking-tight">{travelPage.detail.itineraryHeading}</h2>
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+              <h2 className="font-display text-4xl font-medium tracking-tight">
+                {travelPage.detail.itineraryHeading}
+              </h2>
+              <CopyButton
+                variant="outline"
+                size="sm"
+                text={itineraryMarkdown}
+                label="Copy itinerary"
+                copiedLabel="Copied"
+                toastTitle="Itinerary copied as Markdown!"
+                toastDescription={`${destination.name}, ${destination.country}`}
+              />
+            </div>
             <Timeline items={itineraryItems} variant="compact" />
           </div>
         </div>

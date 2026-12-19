@@ -28,8 +28,16 @@ export function FeaturedFilms() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" }, [
     Autoplay({ delay: 6000, stopOnInteraction: true, stopOnMouseEnter: true }),
   ]);
-  const prev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
-  const next = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+  const selectIndex = useCallback(
+    (idx: number) => {
+      const nextIdx = (idx + featured.length) % featured.length;
+      setActiveIndex(nextIdx);
+      emblaApi?.scrollTo(nextIdx);
+    },
+    [emblaApi],
+  );
+  const prev = useCallback(() => selectIndex(activeIndex - 1), [selectIndex, activeIndex]);
+  const next = useCallback(() => selectIndex(activeIndex + 1), [selectIndex, activeIndex]);
 
   const active = featured[activeIndex] ?? featured[0];
   const section = homeSections.featuredFilms;

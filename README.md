@@ -59,7 +59,8 @@ Most creators outgrow basic link-in-bio pages or rigid one-page templates. Brand
 
 ```bash
 npm install
-npm run dev      # Start dev server at http://localhost:3000
-npm run lint     # Run ESLint
-npm run build    # Create production build
+npm run dev        # Start dev server at http://localhost:3000
+npm run typecheck  # Run TypeScript type check
+npm run lint       # Run ESLint
+npm run build      # Create production build
 ```
